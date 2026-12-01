@@ -5,21 +5,10 @@ import { Image } from "astro:assets";
 import intermedio from "../../../../assets/carta/carta1/imagenes/intermedio.webp";
 import fondo from "../../../../assets/carta/carta1/imagenes/fondo.webp";
 import titulo from "../../../../assets/carta/carta1/imagenes/titulo.webp";
-// Textura de papel: la franja central (opaca) de "intermedio"
-import papel from "../../../../assets/carta/carta1/imagenes/papel.webp";
+// En móvil el fondo es el video largo de src/components/landing/FondoMovil.astro
 ---
 
 <section id="carta1" class="relative w-full">
-  <!-- MÓVIL: papel detrás del título y el texto (llena hasta donde empieza el fondo) -->
-  <Image
-    src={papel}
-    alt=""
-    aria-hidden="true"
-    class="carta1-papel absolute left-0 top-0 w-full object-cover pointer-events-none"
-    widths={[800, 1728]}
-    sizes="100vw"
-  />
-
   <!-- 1. Imagen intermedio: tapa la unión con Sopas2 (va debajo del fondo) -->
   <Image
     src={intermedio}
@@ -30,14 +19,15 @@ import papel from "../../../../assets/carta/carta1/imagenes/papel.webp";
     sizes="100vw"
   />
 
-  <!-- 2. Fondo de la carta (incluye la gallina y el pollito) -->
+  <!-- 2. Fondo de la carta (incluye la gallina y el pollito). En móvil solo se ve la
+       gallina con el pollito: el resto del papel se desvanece sobre el fondo largo -->
   <Image
     src={fondo}
     alt=""
     aria-hidden="true"
     class="carta1-fondo absolute h-auto pointer-events-none"
     widths={[800, 1728]}
-    sizes="100vw"
+    sizes="(max-width: 767px) 200vw, 100vw"
     loading="lazy"
   />
 
@@ -56,36 +46,38 @@ import papel from "../../../../assets/carta/carta1/imagenes/papel.webp";
 
 <style>
   /* ===== Ajustes de Carta1 =====
-     Móvil: el fondo (gallina) se amplía 2.15 veces, como en el prototipo, y el título
-     y el texto van encima de un papel. */
+     Móvil: el fondo es el video largo (FondoMovil). Del fondo de la carta solo se muestra
+     la gallina con el pollito; el papel a su alrededor se desvanece. */
   #carta1 {
     /* Cuánto se monta Carta1 sobre el final de Sopas2 (más grande = más arriba) */
     --carta1-subir: 0px;
     /* Altura de la sección. El fondo mide 52vw; más chico = se recorta abajo */
-    --carta1-altura: 145.5vw;           /* móvil */
+    --carta1-altura: 85vw;              /* móvil */
     --carta1-altura-md: 52vw;           /* escritorio (≥ 768px) */
     /* Fondo (gallina): ancho, cuánto se corre a la izquierda y distancia desde arriba */
-    --carta1-fondo-ancho: 215vw;        /* móvil */
+    --carta1-fondo-ancho: 200vw;        /* móvil */
     --carta1-fondo-ancho-md: 100vw;     /* escritorio (≥ 768px) */
-    --carta1-fondo-izquierda: -57.5vw;  /* móvil */
+    --carta1-fondo-izquierda: -50.7vw;  /* móvil */
     --carta1-fondo-izquierda-md: 0vw;   /* escritorio (≥ 768px) */
-    --carta1-fondo-arriba: 33.5vw;      /* móvil */
+    --carta1-fondo-arriba: 17.2vw;      /* móvil */
     --carta1-fondo-arriba-md: 0vw;      /* escritorio (≥ 768px) */
-    /* MÓVIL: hasta dónde llega el papel de detrás del título (desde arriba) */
-    --carta1-papel-alto: 75vw;
+    /* MÓVIL: tamaño de la zona de la gallina que se ve (el resto del papel se desvanece).
+       Más grande = se ve más papel alrededor */
+    --carta1-gallina-ancho: 21%;
+    --carta1-gallina-alto: 20%;
     /* Posición de la imagen intermedio respecto al borde superior de Carta1
        (0px = centrada en la unión; positivo = más abajo, negativo = más arriba) */
     --carta1-intermedio-mover-y: 20vw;    /* móvil */
     --carta1-intermedio-mover-y-md: 100px; /* escritorio (≥ 768px) */
     /* Título: distancia desde el borde superior (más grande = más abajo).
        El texto se mueve con el título. */
-    --carta1-titulo-arriba: 9.5vw;      /* móvil */
+    --carta1-titulo-arriba: 4vw;        /* móvil */
     --carta1-titulo-arriba-md: 0vw;     /* escritorio (≥ 768px) */
     /* Ancho del título */
     --carta1-titulo-ancho: 36.3vw;      /* móvil */
     --carta1-titulo-ancho-md: 20vw;     /* escritorio (≥ 768px) */
     /* Separación entre el título y el texto */
-    --carta1-texto-separacion: 8.9vw;    /* móvil */
+    --carta1-texto-separacion: 5vw;      /* móvil */
     --carta1-texto-separacion-md: 2vw;   /* escritorio (≥ 768px) */
     /* Tamaño del texto (1rem = 16px) */
     --carta1-texto-tamano: 4.9vw;        /* móvil */
@@ -107,9 +99,9 @@ import papel from "../../../../assets/carta/carta1/imagenes/papel.webp";
     overflow-x: clip;
   }
 
-  .carta1-papel {
-    max-width: none;
-    height: var(--carta1-papel-alto);
+  /* Móvil: la imagen intermedio no se usa (el fondo es el video largo) */
+  .carta1-intermedio {
+    display: none;
   }
 
   .carta1-intermedio {
@@ -125,6 +117,9 @@ import papel from "../../../../assets/carta/carta1/imagenes/papel.webp";
     top: var(--carta1-fondo-arriba);
     left: var(--carta1-fondo-izquierda);
     width: var(--carta1-fondo-ancho);
+    /* Solo la gallina con el pollito: el centro del grupo está en 50.35% / 42.8% de la imagen */
+    -webkit-mask-image: radial-gradient(ellipse var(--carta1-gallina-ancho) var(--carta1-gallina-alto) at 50.35% 42.8%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse var(--carta1-gallina-ancho) var(--carta1-gallina-alto) at 50.35% 42.8%, #000 55%, transparent 100%);
   }
 
   .carta1-contenido {
@@ -154,8 +149,13 @@ import papel from "../../../../assets/carta/carta1/imagenes/papel.webp";
       --carta1-intermedio-mover-y: var(--carta1-intermedio-mover-y-md);
     }
 
-    .carta1-papel {
-      display: none;
+    .carta1-intermedio {
+      display: block;
+    }
+
+    .carta1-fondo {
+      -webkit-mask-image: none;
+      mask-image: none;
     }
 
     .carta1-contenido {

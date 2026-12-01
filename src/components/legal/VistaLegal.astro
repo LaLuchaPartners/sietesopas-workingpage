@@ -1,0 +1,189 @@
+---
+// Plantilla de las vistas legales (/politica y /cookies): fondo verde de Tiendas,
+// fuente de la web, flecha para volver al inicio y logo de Siete Sopas.
+import Layout from "../../layouts/Layout.astro";
+import { Image, getImage } from "astro:assets";
+import fondoVerde from "../../assets/tiendas/imagenes/fondo.webp";
+import flechaVolver from "../../assets/tiendas/imagenes/flecha-izquierda.webp";
+import logo from "../../assets/tiendas/imagenes/logo.webp";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+const { titulo, descripcion } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const fondo = await getImage({ src: fondoVerde, width: 2000, format: "webp" });
+---
+
+<Layout title={`${titulo} | Siete Sopas`} description={descripcion}>
+  <main class="vista-legal" style={`--legal-fondo: url("${fondo.src}");`}>
+    <!-- Volver a la página principal -->
+    <a href={base} class="legal-volver" aria-label="Volver a la página principal">
+      <Image src={flechaVolver} alt="" class="w-full h-auto" loading="eager" />
+    </a>
+
+    <article class="legal-contenido">
+      <a href={base} class="legal-logo" aria-label="Siete Sopas, ir al inicio">
+        <Image src={logo} alt="Siete Sopas" class="w-full h-auto" loading="eager" />
+      </a>
+      <h1 class="legal-titulo">{titulo}</h1>
+      <slot />
+    </article>
+  </main>
+</Layout>
+
+<style>
+  /* ===== Ajustes de las vistas legales ===== */
+  .vista-legal {
+    /* Color de los textos */
+    --legal-color: #f3ead8;
+    /* Color de los títulos (amarillo del logo) */
+    --legal-acento: #f2c14e;
+    /* Ancho máximo del texto */
+    --legal-ancho: 860px;
+    /* Tamaño del texto (1rem = 16px) */
+    --legal-texto: 1rem;          /* móvil */
+    --legal-texto-md: 1.15rem;    /* escritorio (≥ 768px) */
+    /* Flecha para volver */
+    --volver-ancho: 18vw;         /* móvil */
+    --volver-ancho-md: 110px;     /* escritorio (≥ 768px) */
+    --volver-margen: 4vw;         /* móvil */
+    --volver-margen-md: 28px;     /* escritorio (≥ 768px) */
+    --volver-hover: 1.12;
+
+    min-height: 100svh;
+    color: var(--legal-color);
+    background: var(--legal-fondo) center top / cover fixed no-repeat, #2f4a2b;
+  }
+
+  .legal-volver {
+    position: fixed;
+    top: var(--volver-margen);
+    left: var(--volver-margen);
+    z-index: 20;
+    display: block;
+    width: var(--volver-ancho);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .legal-volver:hover,
+  .legal-volver:focus-visible,
+  .legal-logo:hover,
+  .legal-logo:focus-visible {
+    transform: scale(var(--volver-hover));
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+  }
+
+  .legal-contenido {
+    max-width: var(--legal-ancho);
+    margin: 0 auto;
+    padding: 26vw 7vw 18vw;
+    font-size: var(--legal-texto);
+    line-height: 1.75;
+  }
+
+  .legal-logo {
+    display: block;
+    width: 110px;
+    margin: 0 auto 1.5rem;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .legal-titulo {
+    margin-bottom: 2rem;
+    color: var(--legal-acento);
+    font-size: 1.9rem;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* Estilos del texto que va dentro de cada vista */
+  .legal-contenido :global(h2) {
+    margin: 2.2rem 0 0.8rem;
+    color: var(--legal-acento);
+    font-size: 1.25em;
+    text-transform: uppercase;
+  }
+
+  .legal-contenido :global(h3) {
+    margin: 1.6rem 0 0.6rem;
+    color: var(--legal-acento);
+    font-size: 1.08em;
+  }
+
+  .legal-contenido :global(p) {
+    margin: 0 0 1rem;
+  }
+
+  .legal-contenido :global(ul) {
+    margin: 0 0 1rem;
+    padding-left: 1.4rem;
+    list-style: disc;
+  }
+
+  .legal-contenido :global(li) {
+    margin-bottom: 0.25rem;
+  }
+
+  .legal-contenido :global(a) {
+    color: var(--legal-acento);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal-contenido :global(.tabla) {
+    overflow-x: auto;
+    margin: 0 0 2rem;
+  }
+
+  .legal-contenido :global(table) {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.85em;
+  }
+
+  .legal-contenido :global(th),
+  .legal-contenido :global(td) {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid rgba(243, 234, 216, 0.25);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .legal-contenido :global(th) {
+    color: var(--legal-acento);
+    border-bottom-color: rgba(243, 234, 216, 0.6);
+    font-weight: normal;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .legal-volver {
+      top: var(--volver-margen-md);
+      left: var(--volver-margen-md);
+      width: var(--volver-ancho-md);
+    }
+
+    .legal-contenido {
+      padding: 90px 48px 120px;
+      font-size: var(--legal-texto-md);
+    }
+
+    .legal-logo {
+      width: 140px;
+    }
+
+    .legal-titulo {
+      font-size: 2.6rem;
+    }
+
+    /* En escritorio el texto va justificado (en móvil quedaría con huecos) */
+    .legal-contenido :global(p) {
+      text-align: justify;
+    }
+  }
+</style>

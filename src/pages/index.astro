@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Giro from '../components/landing/giro/Giro.astro';
+import FondoMovil from '../components/landing/FondoMovil.astro';
 import Esencia from '../components/landing/esencia/Esencia.astro';
 import Combi from '../components/landing/combi/Combi.astro';
 import Sopas from '../components/landing/sopas/Sopas.astro';
@@ -13,12 +14,16 @@ import Tiendas from '../components/landing/tiendas/Tiendas.astro';
 <Layout title="Siete Sopas">
   <main>
     <Giro />
-    <Esencia />
-    <Combi />
-    <Sopas />
-    <Carta />
-    <Servicio />
-    <Sabor />
+    <!-- De Esencia a Sabor: en móvil todas comparten un solo fondo largo (FondoMovil) -->
+    <div class="relative">
+      <FondoMovil />
+      <Esencia />
+      <Combi />
+      <Sopas />
+      <Carta />
+      <Servicio />
+      <Sabor />
+    </div>
     <Tiendas />
   </main>
 </Layout>

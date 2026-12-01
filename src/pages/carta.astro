@@ -1,12 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+// MÓVIL: el relleno de arriba y abajo es el mismo fondo verde de Tiendas
+import fondoVerde from '../assets/tiendas/imagenes/fondo.webp';
+// Flecha para volver a la página principal (la misma flecha dibujada de Tiendas)
+import flechaVolver from '../assets/tiendas/imagenes/flecha-izquierda.webp';
+const fondoVerdeMovil = await getImage({ src: fondoVerde, width: 1000, format: 'webp' });
 import fondo from '../assets/vistas/carta/imagenes/fondo.webp';
 import carta from '../assets/vistas/carta/imagenes/carta.webp';
 ---
 
 <Layout title="Carta | Siete Sopas" description="La carta de Siete Sopas">
-  <main id="vista-carta" class="min-h-svh flex items-center justify-center">
+  <main
+    id="vista-carta"
+    class="min-h-svh flex items-center justify-center"
+    style={`--carta-fondo-movil: url("${fondoVerdeMovil.src}");`}
+  >
+    <!-- Volver a la página principal -->
+    <a href={import.meta.env.BASE_URL} class="carta-volver" aria-label="Volver a la página principal">
+      <Image src={flechaVolver} alt="" class="w-full h-auto" loading="eager" />
+    </a>
+
     <!-- Marco con la proporción del fondo, a todo el ancho de la pantalla -->
     <div class="vista-carta-marco relative">
       <!-- Fondo (borde rojo con la hoja de papel): primer fotograma del antiguo video -->
@@ -45,6 +59,53 @@ import carta from '../assets/vistas/carta/imagenes/carta.webp';
     --carta-fondo-color: #da1828;
 
     background: var(--carta-fondo-color);
+  }
+
+  /* Flecha para volver: fija arriba a la izquierda, con la misma animación que los botones */
+  #vista-carta {
+    /* Tamaño y distancia a los bordes */
+    --volver-ancho: 18vw;          /* móvil */
+    --volver-ancho-md: 110px;      /* escritorio (≥ 768px) */
+    --volver-margen: 4vw;          /* móvil */
+    --volver-margen-md: 28px;      /* escritorio (≥ 768px) */
+    /* Cuánto crece al pasar el mouse */
+    --volver-hover: 1.12;
+  }
+
+  .carta-volver {
+    position: fixed;
+    top: var(--volver-margen);
+    left: var(--volver-margen);
+    z-index: 20;
+    display: block;
+    width: var(--volver-ancho);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .carta-volver:hover,
+  .carta-volver:focus-visible {
+    transform: scale(var(--volver-hover));
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+  }
+
+  .carta-volver:active {
+    transform: scale(0.95);
+  }
+
+  @media (min-width: 768px) {
+    .carta-volver {
+      top: var(--volver-margen-md);
+      left: var(--volver-margen-md);
+      width: var(--volver-ancho-md);
+    }
+  }
+
+  /* MÓVIL: arriba y abajo de la carta va el fondo verde de Tiendas en vez del rojo */
+  @media (max-width: 767px) {
+    #vista-carta {
+      background: var(--carta-fondo-movil) center / cover no-repeat, #2f4a2b;
+    }
   }
 
   /* El fondo es 2560×1900: el marco ocupa todo el ancho de la pantalla

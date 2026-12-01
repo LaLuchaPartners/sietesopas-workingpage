@@ -3,16 +3,58 @@
 // Assets en src/assets/servicio/ (imagenes, logos, animaciones)
 import { Image } from "astro:assets";
 import fondo from "../../../assets/servicio/imagenes/fondo.mp4?url";
-import fondoMovil from "../../../assets/servicio/imagenes/fondo-movil.mp4?url";
 import intermedio from "../../../assets/servicio/imagenes/intermedio.webp";
 import titulo from "../../../assets/servicio/imagenes/titulo.webp";
-import fotos1 from "../../../assets/servicio/imagenes/fotos-1.webp";
-import fotos2 from "../../../assets/servicio/imagenes/fotos-2.webp";
-import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
+// MÓVIL: nubes con los vegetales y el cielo difuminado (une Carta con Servicio)
+import nubesMovil from "../../../assets/servicio/imagenes/nubes-movil.webp";
+import fotoEmpanadas from "../../../assets/servicio/imagenes/foto-empanadas.webp";
+import fotoSopas from "../../../assets/servicio/imagenes/foto-sopas.webp";
+import fotoChefPlatos from "../../../assets/servicio/imagenes/foto-chef-platos.webp";
+import fotoMesaFamilia from "../../../assets/servicio/imagenes/foto-mesa-familia.webp";
+import fotoNinoTallarines from "../../../assets/servicio/imagenes/foto-nino-tallarines.webp";
+import fotoCocineraPaleta from "../../../assets/servicio/imagenes/foto-cocinera-paleta.webp";
+import fotoCocineros from "../../../assets/servicio/imagenes/foto-cocineros.webp";
+import fotoMeseraBandeja from "../../../assets/servicio/imagenes/foto-mesera-bandeja.webp";
+
+// Fotos de los marcos.
+// ESCRITORIO: van en tres grupos. Cada grupo es una caja (se mueve y se agranda con sus
+// variables --servicio-fotosN-*) y adentro cada foto ocupa el lugar exacto de su marco:
+// x / y / w / h están medidos en px sobre la imagen original del grupo.
+// MÓVIL: cada foto va directo en el hueco de su marco del fondo largo (FondoMovil).
+// movil = [izquierda, arriba, ancho, alto] en vw, medidos desde el borde superior de
+// Servicio. La foto redonda (empanadas) no tiene marco en el fondo móvil: no se muestra.
+const grupos = [
+  {
+    id: 1, // la redonda de arriba
+    ancho: 400, alto: 405,
+    fotos: [
+      { src: fotoEmpanadas, alt: "Colaboradora de Siete Sopas mostrando empanadas", x: 15, y: 18, w: 371, h: 373, movil: null },
+    ],
+  },
+  {
+    id: 2, // las tres del medio
+    ancho: 1250, alto: 749,
+    fotos: [
+      { src: fotoSopas, alt: "Cocinera de Siete Sopas sirviendo sopas recién hechas", x: 6, y: 20, w: 388, h: 259, movil: [32.64, 244.69, 38.4, 24.71] },
+      { src: fotoChefPlatos, alt: "Cocinero de Siete Sopas con tres platos de tallarines", x: 864, y: 10, w: 374, h: 270, movil: [43.32, 184.09, 33.97, 23.37] },
+      { src: fotoMesaFamilia, alt: "Mozo de Siete Sopas atendiendo a una familia en la terraza", x: 288, y: 377, w: 647, h: 358, movil: [26.21, 148.2, 48, 26.88] },
+    ],
+  },
+  {
+    id: 3, // la fila de abajo
+    ancho: 1278, alto: 203,
+    fotos: [
+      { src: fotoNinoTallarines, alt: "Niño comiendo tallarines en Siete Sopas", x: 4, y: 38, w: 152, h: 124, movil: [56.09, 218.23, 18.11, 14.44] },
+      { src: fotoCocineraPaleta, alt: "Cocinera de Siete Sopas sirviendo con una paleta de madera", x: 302, y: 5, w: 282, h: 193, movil: [22.54, 281.76, 22.79, 15.03] },
+      { src: fotoCocineros, alt: "Dos colaboradores de Siete Sopas en la cocina", x: 713, y: 26, w: 188, h: 152, movil: [52.84, 279.5, 24.71, 18.86] },
+      { src: fotoMeseraBandeja, alt: "Mesera de Siete Sopas con una bandeja de chicha morada", x: 1029, y: 5, w: 242, h: 193, movil: [22.54, 306.21, 24.46, 20.12] },
+    ],
+  },
+];
 ---
 
 <section id="servicio" class="relative w-full">
-  <!-- Video de fondo (cielo nocturno con los marcos) -->
+  <!-- Video de fondo (cielo nocturno con los marcos; solo escritorio, en móvil va el fondo largo) -->
   <div class="absolute inset-0 overflow-hidden">
     <video
       class="servicio-video absolute inset-x-0 top-0 w-full object-cover"
@@ -23,8 +65,7 @@ import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
       preload="auto"
       aria-hidden="true"
     >
-      <source src={fondoMovil} type="video/mp4" media="(max-width: 767px)" />
-      <source src={fondo} type="video/mp4" />
+      <source src={fondo} type="video/mp4" media="(min-width: 768px)" />
     </video>
   </div>
 
@@ -35,6 +76,19 @@ import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
     aria-hidden="true"
     class="servicio-intermedio absolute left-0 w-full h-auto pointer-events-none"
     widths={[800, 1600, 2400, 3307]}
+    sizes="100vw"
+  />
+
+  <!-- MÓVIL: neblina blanca debajo de las nubes: tapa el corte recto del fondo al final del atril -->
+  <div class="servicio-niebla-movil absolute left-0 w-full pointer-events-none" aria-hidden="true"></div>
+
+  <!-- MÓVIL: nubes con los vegetales, sobre el final del atril de Carta -->
+  <Image
+    src={nubesMovil}
+    alt=""
+    aria-hidden="true"
+    class="servicio-nubes-movil absolute left-0 w-full h-auto pointer-events-none"
+    widths={[800, 1200, 1608]}
     sizes="100vw"
   />
 
@@ -57,52 +111,67 @@ import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
 
   <!-- Fotos de los marcos, en tres grupos que se ubican por separado:
        1 = foto redonda de arriba, 2 = las tres del medio, 3 = la fila de abajo -->
-  <Image
-    src={fotos1}
-    alt="Colaboradora de Siete Sopas sirviendo empanadas"
-    class="servicio-fotos servicio-fotos-1 absolute z-[1] h-auto pointer-events-none"
-    widths={[400]}
-    sizes="25vw"
-  />
-  <Image
-    src={fotos2}
-    alt="Nuestro equipo atendiendo a los comensales"
-    class="servicio-fotos servicio-fotos-2 absolute z-[1] h-auto pointer-events-none"
-    widths={[800, 1250]}
-    sizes="76vw"
-  />
-  <Image
-    src={fotos3}
-    alt="Colaboradores de Siete Sopas en el local"
-    class="servicio-fotos servicio-fotos-3 absolute z-[1] h-auto pointer-events-none"
-    widths={[800, 1278]}
-    sizes="78vw"
-  />
+  {
+    grupos.map((grupo) => (
+      <div
+        class:list={["servicio-fotos", `servicio-fotos-${grupo.id}`, "absolute z-[1] pointer-events-none"]}
+        style={`aspect-ratio: ${grupo.ancho} / ${grupo.alto};`}
+      >
+        {grupo.fotos.map((foto) => (
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            class:list={["servicio-foto absolute", { "servicio-foto-solo-escritorio": !foto.movil }]}
+            style={
+              `--x: ${(foto.x / grupo.ancho) * 100}%; --y: ${(foto.y / grupo.alto) * 100}%; --w: ${(foto.w / grupo.ancho) * 100}%; --h: ${(foto.h / grupo.alto) * 100}%;` +
+              (foto.movil ? ` --mx: ${foto.movil[0]}vw; --my: ${foto.movil[1]}vw; --mw: ${foto.movil[2]}vw; --mh: ${foto.movil[3]}vw;` : "")
+            }
+            widths={[400, foto.src.width]}
+            sizes={`${Math.ceil((foto.w / grupo.ancho) * 80)}vw`}
+          />
+        ))}
+      </div>
+    ))
+  }
 </section>
 
 <style>
   /* ===== Ajustes de Servicio ===== */
   #servicio {
     /* Cuánto se monta Servicio sobre el final de Carta2 (más grande = más arriba) */
-    --servicio-subir: 1vw;
-    /* Altura de la sección (el video completo mide 225vw; más chico = se recorta abajo) */
-    --servicio-altura: 225vw;
+    --servicio-subir: 0vw;                 /* móvil */
+    --servicio-subir-md: 1vw;              /* escritorio (≥ 768px) */
+    /* Altura de la sección. Escritorio: el video completo mide 225vw (más chico = se
+       recorta abajo). Móvil: el tramo del fondo largo que le toca (hasta antes de Tiendas). */
+    --servicio-altura: 598.45vw;           /* móvil */
+    --servicio-altura-md: 225vw;           /* escritorio (≥ 768px) */
     /* Posición de las nubes respecto al borde superior de Servicio
        (0px = centradas en la unión; positivo = más abajo, negativo = más arriba) */
     --servicio-intermedio-mover-y: -5vw;
     /* Título: distancia desde el borde superior (el texto se mueve con él) y ancho */
-    --servicio-titulo-arriba: 17.5vw;     /* móvil */
+    --servicio-titulo-arriba: 34.3vw;     /* móvil */
     --servicio-titulo-arriba-md: 17.5vw;  /* escritorio (≥ 768px) */
-    --servicio-titulo-ancho: 30vw;        /* móvil */
+    --servicio-titulo-ancho: 51vw;        /* móvil */
     --servicio-titulo-ancho-md: 23vw;     /* escritorio (≥ 768px) */
     /* Separación entre el título y el texto */
-    --servicio-texto-separacion: 8px;      /* móvil */
+    --servicio-texto-separacion: 10.7vw;   /* móvil */
     --servicio-texto-separacion-md: 4vw;   /* escritorio (≥ 768px) */
     /* Tamaño del texto (1rem = 16px) */
-    --servicio-texto-tamano: 0.7rem;       /* móvil */
+    --servicio-texto-tamano: 4.9vw;        /* móvil */
     --servicio-texto-tamano-md: 1.4rem;    /* escritorio (≥ 768px) */
     /* Ancho máximo del texto */
-    --servicio-texto-ancho: 100%;          /* móvil */
+    --servicio-texto-ancho: 80vw;          /* móvil */
+    /* Interlineado del texto (alto de cada línea respecto a la letra) */
+    --servicio-texto-interlineado: 1.463;  /* móvil */
+    --servicio-texto-interlineado-md: 1.9; /* escritorio (≥ 768px) */
+    /* MÓVIL: nubes con vegetales. arriba = distancia desde el borde superior de Servicio
+       (negativo = se sube sobre el atril de Carta) */
+    --servicio-nubes-arriba: -23.4vw;
+    /* MÓVIL: neblina debajo de las nubes (desde dónde empieza, medido desde el borde de
+       arriba de las nubes, y cuánto mide). Tapa el corte entre el atril y el cielo. */
+    --servicio-niebla-desde: 10vw;
+    --servicio-niebla-alto: 22vw;
+    --servicio-niebla-color: 214, 216, 222;
     --servicio-texto-ancho-md: 66vw;       /* escritorio (≥ 768px) */
     /* Color del texto */
     --servicio-color: #f3ead8;
@@ -137,6 +206,12 @@ import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
     z-index: 5;
   }
 
+  /* Móvil: ni el video propio ni las nubes (el fondo es el video largo) */
+  .servicio-video,
+  .servicio-intermedio {
+    display: none;
+  }
+
   .servicio-contenido {
     top: var(--servicio-titulo-arriba);
     padding: 0 24px;
@@ -152,11 +227,45 @@ import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
     margin-top: var(--servicio-texto-separacion);
     color: var(--servicio-color);
     font-size: var(--servicio-texto-tamano);
-    line-height: 1.9;
+    line-height: var(--servicio-texto-interlineado);
   }
 
-  .servicio-fotos {
+  .servicio-niebla-movil {
+    top: calc(var(--servicio-nubes-arriba) + var(--servicio-niebla-desde));
+    height: var(--servicio-niebla-alto);
+    background: linear-gradient(
+      to bottom,
+      rgba(var(--servicio-niebla-color), 0) 0%,
+      rgba(var(--servicio-niebla-color), 0.95) 40%,
+      rgba(var(--servicio-niebla-color), 0.95) 100%
+    );
+    z-index: 1;
+  }
+
+  .servicio-nubes-movil {
     max-width: none;
+    top: var(--servicio-nubes-arriba);
+    z-index: 2;
+  }
+
+  /* Móvil: los grupos no cuentan; cada foto se ubica sola dentro de Servicio */
+  .servicio-fotos {
+    display: contents;
+    max-width: none;
+  }
+
+  /* Cada foto llena exactamente el hueco de su marco */
+  .servicio-foto {
+    max-width: none;
+    object-fit: fill;
+    left: var(--mx);
+    top: var(--my);
+    width: var(--mw);
+    height: var(--mh);
+  }
+
+  .servicio-foto-solo-escritorio {
+    display: none;
   }
 
   .servicio-fotos-1 {
@@ -178,6 +287,30 @@ import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
   }
 
   @media (min-width: 768px) {
+    #servicio {
+      height: var(--servicio-altura-md);
+      margin-top: calc(-1 * var(--servicio-subir-md));
+    }
+
+    .servicio-video,
+    .servicio-intermedio,
+    .servicio-fotos,
+    .servicio-foto-solo-escritorio {
+      display: block;
+    }
+
+    .servicio-nubes-movil,
+    .servicio-niebla-movil {
+      display: none;
+    }
+
+    .servicio-foto {
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+    }
+
     .servicio-contenido {
       top: var(--servicio-titulo-arriba-md);
       padding: 0 48px;
@@ -191,6 +324,7 @@ import fotos3 from "../../../assets/servicio/imagenes/fotos-3.webp";
       max-width: var(--servicio-texto-ancho-md);
       margin-top: var(--servicio-texto-separacion-md);
       font-size: var(--servicio-texto-tamano-md);
+      line-height: var(--servicio-texto-interlineado-md);
     }
   }
 </style>

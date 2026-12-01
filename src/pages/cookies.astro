@@ -1,0 +1,255 @@
+---
+// Vista: Política de Cookies
+// Texto tomado de "POLITICA DE COOKIES_.pdf" (Lucha Partners S.A.C.)
+import VistaLegal from "../components/legal/VistaLegal.astro";
+
+// Cookies por sitio web: [categoría, proveedor, nombre de la cookie, finalidad, duración]
+type Fila = [string, string, string, string, string];
+const comunes: Fila[] = [
+  ["Analítica", "Google Analytics", "_ga, _ga_*", "Distinguir usuarios y analizar interacción del sitio", "2 años"],
+  ["Analítica", "Google Analytics", "_gid", "Identificar al usuario durante 24h para estadísticas", "24 horas"],
+  ["Analítica", "Google Ads", "_gac_UA-*", "Registrar información de campañas de Google Ads", "4 meses"],
+  ["Publicidad", "Facebook", "_fbp", "Mostrar anuncios personalizados mediante la plataforma de Facebook", "3 meses"],
+  ["Publicidad", "Google Ads", "_gcl_au, _gcl_aw, _gcl_gs", "Seguimiento de conversiones y clics en anuncios", "3 meses"],
+  ["Publicidad", "TikTok", "_tt_enable_cookie, _ttp, ttcsid*", "Seguimiento de campañas publicitarias y personalización de anuncios", "1 año"],
+  ["Publicidad", "Criteo", "cto_bundle", "Segmentación publicitaria", "1 año"],
+];
+const sitios: { sitio: string; filas: Fila[] }[] = [
+  {
+    sitio: "luchapartners.com",
+    filas: [
+      ["Analítica", "Google Analytics", "_ga, _ga_*", "Distinguir usuarios y analizar interacción del sitio", "2 años"],
+      ["Analítica", "Google Ads", "_gac_UA-*", "Registrar información de campañas de Google Ads", "4 meses"],
+      ["Publicidad", "Facebook", "_fbp", "Mostrar anuncios personalizados mediante la plataforma de Facebook", "3 meses"],
+      ["Publicidad", "Google Ads", "_gcl_au, _gcl_aw, _gcl_gs", "Seguimiento de conversiones y clics en anuncios", "3 meses"],
+      ["Publicidad", "Google Marketing Platform", "Marketingar_debug", "Manejo de publicidad en la plataforma de google", "1 mes"],
+      ["Publicidad", "TikTok", "_tt_enable_cookie, _ttp, ttcsid*", "Seguimiento de campañas publicitarias y personalización de anuncios", "1 año"],
+      ["Publicidad", "Criteo", "Criteo", "Segmentación publicitaria", "1 año"],
+      ["Funcionalidad", "LinkedIn", "bcookie", "Muestra la cuenta de LUCHA PARTNERS en Linkedin", "1 año"],
+      ["Publicidad", "LinkedIn", "ar_debug", "Seguimiento de campañas publicitarias y personalización de anuncios", "1 año"],
+    ],
+  },
+  { sitio: "pacoyonque.com", filas: comunes },
+  { sitio: "lalucha.com.pe", filas: comunes },
+  { sitio: "sietesopas.com", filas: comunes },
+];
+---
+
+<VistaLegal
+  titulo="Política de Cookies"
+  descripcion="Qué cookies usan los sitios web de Lucha Partners S.A.C. y cómo configurarlas."
+>
+  <p>La presente política tiene el siguiente alcance (en adelante, las “Páginas Web”):</p>
+  <ul>
+    <li>luchapartners.com</li>
+    <li>pacoyonque.com</li>
+    <li>lalucha.com.pe</li>
+    <li>sietesopas.com</li>
+  </ul>
+  <p>
+    Los sitios web antes mencionados son gestionados por Lucha Partners S.A.C. (en adelante, “LUCHA
+    PARTNERS”), con domicilio en Calle Manuel Gonzales Prada No. 500, Provincia y Departamento de
+    Lima, identificada con RUC Nº 20600593685, los cuales utilizan cookies durante la navegación de
+    sus usuarios.
+  </p>
+  <p>
+    Conforme a lo dispuesto por la Ley No. 29733, Ley de Protección de Datos Personales y su
+    Reglamento, aprobado mediante Decreto Supremo No. 016-2024-JUS, LUCHA PARTNERS pone a su
+    disposición la presente Política de Cookies, a fin de informar al usuario que accede a los
+    sitios web antes indicados que contamos con cookies que recopilan información de navegación y
+    que el usuario tiene la capacidad de configurarlas en base a sus preferencias y brindar su
+    consentimiento para su uso y recopilación de datos personales a través de ellas.
+  </p>
+
+  <h2>¿Qué es una cookie?</h2>
+  <p>
+    Las cookies son pequeños archivos de información que se descargan y almacenan en el dispositivo
+    utilizado por el usuario —como una computadora, teléfono móvil, tableta u otro equipo con
+    acceso a internet— cuando visita una página web.
+  </p>
+  <p>
+    Estos archivos permiten que el sitio web recuerde determinada información relacionada con la
+    navegación del usuario y con el dispositivo desde el cual accede, facilitando, entre otros
+    aspectos, el correcto funcionamiento de la página, la identificación de determinadas
+    preferencias de navegación y la mejora de la experiencia del usuario en visitas posteriores.
+  </p>
+  <p>
+    Las cookies pueden ser instaladas directamente por LUCHA PARTNERS S.A.C. o, cuando corresponda,
+    por terceros cuyos servicios o funcionalidades se encuentren incorporados en nuestros sitios
+    web. Dependiendo de su naturaleza y finalidad, la información contenida en las cookies puede
+    ser consultada, actualizada o recuperada durante posteriores accesos al sitio web.
+  </p>
+  <p>
+    Las cookies no permiten acceder por sí mismas a la totalidad de la información almacenada en el
+    dispositivo del usuario ni leer archivos ajenos a la información específicamente asociada a la
+    cookie.
+  </p>
+  <p>
+    Los sitios web, plataformas digitales y demás canales en línea administrados por LUCHA
+    PARTNERS S.A.C. pueden contener enlaces o referencias a páginas web de terceros. Dichos sitios
+    son administrados de manera independiente y pueden utilizar sus propias cookies, tecnologías de
+    seguimiento o mecanismos para recopilar información.
+  </p>
+  <p>
+    En consecuencia, LUCHA PARTNERS S.A.C. no controla ni resulta responsable por las cookies,
+    políticas de privacidad, mecanismos de recopilación de información o contenidos utilizados por
+    sitios web de terceros, por lo que recomendamos al usuario revisar las políticas y condiciones
+    aplicables a cada uno de dichos sitios antes de proporcionar información personal.
+  </p>
+
+  <h2>¿Por qué son importantes?</h2>
+  <p>Las cookies nos permiten:</p>
+  <ul>
+    <li>permitir el funcionamiento adecuado y seguro de nuestros sitios web;</li>
+    <li>recordar determinadas preferencias de navegación del usuario;</li>
+    <li>facilitar el acceso y utilización de funcionalidades disponibles en la página;</li>
+    <li>obtener información estadística y agregada sobre el uso de nuestros sitios web;</li>
+    <li>analizar el comportamiento de navegación con la finalidad de mejorar nuestros contenidos, servicios y experiencia digital; y</li>
+    <li>cuando corresponda y medie el consentimiento requerido, mostrar contenido o publicidad relacionada con los intereses del usuario.</li>
+  </ul>
+
+  <h2>¿Cuáles son los tipos de cookies que utilizamos?</h2>
+  <p>
+    A continuación, podrás encontrar una clasificación de las cookies utilizadas en las Páginas
+    Web, teniendo en cuenta que una misma cookie puede estar incluida en más de una categoría.
+  </p>
+  <p>
+    Según quien sea la entidad que gestione el sitio web desde donde se envían las cookies y trate
+    los datos que se obtengan, podemos distinguir:
+  </p>
+  <ul>
+    <li>
+      <strong>Cookies propias:</strong> son aquellas que se envían al equipo terminal del usuario
+      desde los sitios web de LUCHA PARTNERS y desde el que se presta el servicio solicitado por el
+      usuario.
+    </li>
+    <li>
+      <strong>Cookies de terceros:</strong> son aquellas que se envían al equipo terminal del
+      usuario desde un dominio diferente al de los sitios web de LUCHA PARTNERS y que es gestionado
+      por otra entidad colaboradora.
+    </li>
+  </ul>
+  <p>Según la finalidad para la que se traten los datos obtenidos a través de las cookies, podemos distinguir entre:</p>
+  <ul>
+    <li>
+      <strong>Estrictamente necesarias:</strong> estas cookies son necesarias para que el sitio web
+      funcione, no se pueden desactivar en nuestro sistema. No guardan ninguna información personal
+      identificable. Puedes configurar tu navegador para bloquear o alertar sobre estas cookies,
+      pero algunas partes del sitio no funcionarán.
+    </li>
+    <li>
+      <strong>Estadísticas:</strong> estas cookies registran el número de visitantes y su
+      comportamiento en el sitio, para medir su actividad y elaborar perfiles de navegación de
+      usuarios. Toda la información que recogen estas cookies es agregada y, por lo tanto, anónima.
+      Esta categoría de cookies es voluntaria, de no otorgar su consentimiento LUCHA PARTNERS no
+      podrá cumplir con las finalidades antes descritas.
+    </li>
+    <li>
+      <strong>Marketing:</strong> estas cookies son utilizadas para fines publicitarios (registrar
+      una identificación geográfica en dispositivos móviles, medir la eficacia de un anuncio y
+      almacenar preferencias del reproductor de video del usuario). Esta categoría de cookies es
+      voluntaria, de no otorgar su consentimiento LUCHA PARTNERS no podrá cumplir con la finalidad
+      antes descrita.
+    </li>
+  </ul>
+  <p>Según el plazo de tiempo que permanecen activadas en el equipo terminal del usuario podemos distinguir:</p>
+  <ul>
+    <li>
+      <strong>Cookies de sesión:</strong> son un tipo de cookies diseñadas para recabar y almacenar
+      datos mientras el usuario accede a una página web.
+    </li>
+    <li>
+      <strong>Cookies persistentes:</strong> son un tipo de cookies en el que los datos siguen
+      almacenados y pueden ser accedidos y tratados durante un periodo definido por el responsable
+      de la cookie, y que puede ir de unos minutos a varios años.
+    </li>
+  </ul>
+  <p>
+    Procedemos a detallar las cookies que los sitios web de LUCHA PARTNERS emplean, con el fin de
+    proporcionarle la mayor información posible:
+  </p>
+
+  {
+    sitios.map(({ sitio, filas }) => (
+      <>
+        <h3>Website: {sitio}</h3>
+        <div class="tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                <th>Proveedor</th>
+                <th>Nombre de la cookie</th>
+                <th>Finalidad</th>
+                <th>Duración</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filas.map((fila) => (
+                <tr>
+                  {fila.map((celda) => (
+                    <td>{celda}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+
+  <p>
+    Únicamente las necesarias son obligatorias pues permiten el funcionamiento del sitio web y las
+    funcionalidades del mismo. Si no operasen, no podríamos brindarle el servicio a cabalidad. Las
+    demás cookies analíticas y de publicidad son facultativas.
+  </p>
+
+  <h2>¿Cómo controlar y configurar las cookies?</h2>
+  <p>
+    Cuando corresponda, al ingresar a nuestros sitios web el usuario podrá aceptar, rechazar o
+    configurar el uso de determinadas categorías de cookies mediante el mecanismo o panel de
+    configuración habilitado para tal efecto.
+  </p>
+  <p>
+    Las cookies estrictamente necesarias podrán permanecer activas cuando resulten indispensables
+    para el correcto funcionamiento del sitio web.
+  </p>
+  <p>
+    Las cookies pueden borrarse del disco duro si el Usuario así lo desea. La mayoría de los
+    navegadores aceptan las cookies de forma automática, pero le permiten al Usuario cambiar la
+    configuración de su navegador para que rechace la instalación de cookies, sin que ello
+    perjudique su acceso y navegación por los Sitios Web y las Aplicaciones.
+  </p>
+
+  <h2>Consentimiento expreso</h2>
+  <p>
+    El usuario de las Páginas Web autoriza a LUCHA PARTNERS S.A.C. a tratar la información obtenida
+    mediante el uso de cookies cuando el usuario haya otorgado previamente su consentimiento al
+    acceder a cualquiera de nuestros sitios web. Se exceptúan de este requisito aquellas cookies
+    que resulten estrictamente necesarias para garantizar el funcionamiento, seguridad y adecuada
+    navegación de la página web.
+  </p>
+
+  <h2>Ejercicio de derechos</h2>
+  <p>
+    El titular de los datos personales podrá ejercer los derechos de acceso, rectificación,
+    modificación, supresión, limitación, cancelación, oposición, revocación y demás derechos
+    reconocidos por la normativa vigente en materia de protección de datos personales respecto de
+    la información obtenida mediante el uso de cookies en los sitios web comprendidos en la
+    presente Política.
+  </p>
+  <p>
+    Para ejercer dichos derechos, el titular deberá presentar la solicitud correspondiente dirigida
+    a LUCHA PARTNERS S.A.C. a través del correo electrónico
+    <a href="mailto:protecciondedatos@luchapartners.com">protecciondedatos@luchapartners.com</a>
+    indicando la información necesaria para identificar su solicitud y el derecho que desea ejercer.
+  </p>
+
+  <h2>Modificaciones</h2>
+  <p>
+    La presente Política ha sido actualizada el 30 de octubre de 2026 y podrá ser modificada por
+    LUCHA PARTNERS. Cualquier cambio o modificación será publicado en nuestro portal web para
+    revisión de los Usuarios.
+  </p>
+</VistaLegal>

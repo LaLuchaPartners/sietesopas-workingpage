@@ -3,7 +3,6 @@
 // Assets en src/assets/sopas/sopas1/ (imagenes, logos, animaciones)
 import { Image } from "astro:assets";
 import fondo from "../../../../assets/sopas/sopas1/imagenes/fondo.mp4?url";
-import fondoMovil from "../../../../assets/sopas/sopas1/imagenes/fondo-movil.mp4?url";
 import titulo from "../../../../assets/sopas/sopas1/imagenes/titulo.webp";
 import sopas from "../../../../assets/sopas/sopas1/imagenes/sopas.webp";
 ---
@@ -19,8 +18,7 @@ import sopas from "../../../../assets/sopas/sopas1/imagenes/sopas.webp";
     preload="auto"
     aria-hidden="true"
   >
-    <source src={fondoMovil} type="video/mp4" media="(max-width: 767px)" />
-    <source src={fondo} type="video/mp4" />
+    <source src={fondo} type="video/mp4" media="(min-width: 768px)" />
   </video>
 
   <!-- Título -->
@@ -38,15 +36,14 @@ import sopas from "../../../../assets/sopas/sopas1/imagenes/sopas.webp";
 
 <style>
   /* ===== Ajustes de Sopas1 =====
-     Móvil = el mismo armado de escritorio ampliado 1.65 veces (los platos llenan el ancho;
-     lo que sobra del video a los costados se recorta). Los valores de móvil son los de
-     escritorio × 1.65, salvo el título, que en el prototipo va más grande. */
+     Móvil: el fondo es el video largo (FondoMovil); aquí solo van el título y los nombres. */
   #sopas1 {
-    /* Altura de la sección (75vw muestra el video completo; en móvil 75 × 1.65) */
-    --sopas1-altura: 123.75vw;        /* móvil */
+    /* Altura de la sección. Escritorio: 75vw muestra el video completo.
+       Móvil: el tramo del fondo largo que le toca (Lunes a Jueves). */
+    --sopas1-altura: 95vw;            /* móvil */
     --sopas1-altura-md: 75vw;         /* escritorio (≥ 768px) */
     /* Título: distancia desde el borde superior (más grande = más abajo) y ancho */
-    --sopas1-titulo-arriba: 3.7vw;    /* móvil */
+    --sopas1-titulo-arriba: 11vw;     /* móvil */
     --sopas1-titulo-arriba-md: 3vw;   /* escritorio (≥ 768px) */
     --sopas1-titulo-ancho: 63.3vw;    /* móvil */
     --sopas1-titulo-ancho-md: 31vw;   /* escritorio (≥ 768px) */
@@ -54,27 +51,18 @@ import sopas from "../../../../assets/sopas/sopas1/imagenes/sopas.webp";
        arriba: distancia desde el borde superior (más grande = más abajo)
        ancho: tamaño de la imagen (más grande = nombres más grandes y más separados)
        mover-x: corre la imagen a los lados (positivo = derecha, negativo = izquierda) */
-    --sopas1-nombres-arriba: 18.15vw;   /* móvil */
+    --sopas1-nombres-arriba: 38.5vw;    /* móvil */
     --sopas1-nombres-arriba-md: 11vw;   /* escritorio (≥ 768px) */
-    --sopas1-nombres-ancho: 98.2vw;     /* móvil */
+    --sopas1-nombres-ancho: 74.1vw;     /* móvil */
     --sopas1-nombres-ancho-md: 59.5vw;  /* escritorio (≥ 768px) */
     --sopas1-nombres-mover-x: 0px;
-    /* MÓVIL: tamaño del video ampliado y cuánto se corre a la izquierda para quedar centrado */
-    --sopas1-video-ancho: 165vw;
-    --sopas1-video-izquierda: -32.5vw;
 
     height: var(--sopas1-altura);
   }
 
-  /* El video trae franjas blancas de 4px arriba y abajo: se agranda un poco
-     y la sección (overflow-hidden) recorta ese sobrante */
+  /* Móvil: el video propio no se usa (el fondo es el video largo) */
   .sopas1-video {
-    max-width: none;
-    top: -0.5vw;
-    right: auto;
-    left: var(--sopas1-video-izquierda);
-    width: var(--sopas1-video-ancho);
-    height: calc(100% + 1vw);
+    display: none;
   }
 
   .sopas1-titulo {
@@ -96,10 +84,11 @@ import sopas from "../../../../assets/sopas/sopas1/imagenes/sopas.webp";
       height: var(--sopas1-altura-md);
     }
 
+    /* El video trae franjas blancas de 4px arriba y abajo: se agranda un poco
+       y la sección (overflow-hidden) recorta ese sobrante */
     .sopas1-video {
+      display: block;
       top: -0.3vw;
-      left: 0;
-      width: 100%;
       height: calc(100% + 0.6vw);
     }
 

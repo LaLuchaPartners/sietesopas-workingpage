@@ -18,12 +18,18 @@ import tiktok from "../../../assets/tiendas/imagenes/tiktok.webp";
 import instagram from "../../../assets/tiendas/imagenes/instagram.webp";
 import facebook from "../../../assets/tiendas/imagenes/facebook.webp";
 import logo from "../../../assets/tiendas/imagenes/logo.webp";
+// MÓVIL: cada sede por separado (tienda + nombre), sacadas de las imágenes tiendas-1…4
+const sedesMovil = import.meta.glob<{ default: ImageMetadata }>(
+  "../../../assets/tiendas/movil/*.webp",
+  { eager: true }
+);
 
 const base = import.meta.env.BASE_URL;
 
 // Enlaces del footer. Los que están en "#" faltan definir.
 const enlaces = {
-  politicaPrivacidad: "#",
+  politicaPrivacidad: `${base}politica`,
+  politicaCookies: `${base}cookies`,
   terminosCondiciones: "#",
   datosPersonales: "#",
   cartaRestaurantes: `${base}carta`,
@@ -46,6 +52,40 @@ const tiendas = [
 ];
 // Ancho de la tienda 1 en px: es la referencia para escalar todas por igual
 const anchoReferencia = tiendas1.width;
+
+// MÓVIL: una sede a la vez. Orden en que van apareciendo y su nombre para lectores de pantalla.
+const ordenMovil = [
+  ["kennedy", "Kennedy"],
+  ["gamarra", "Gamarra"],
+  ["santa-anita", "Santa Anita"],
+  ["ricardo-palma", "Ricardo Palma"],
+  ["plaza-norte", "Plaza Norte"],
+  ["san-juan-de-lurigancho", "San Juan de Lurigancho"],
+  ["surco", "Surco"],
+  ["lince-terrazas", "Lince Terrazas"],
+  ["independencia", "Independencia"],
+  ["lince", "Lince"],
+  ["trujillo", "Trujillo"],
+  ["angamos", "Angamos"],
+];
+// Escala: px de las imágenes → vw. Todas las sedes y todos los nombres usan la misma
+// escala, así se ven del mismo tamaño que en las imágenes de escritorio.
+const ESCALA_TIENDA = 81 / 702; // Kennedy (702 px) mide 81vw, como en el prototipo
+const ESCALA_NOMBRE = 23 / 158; // "· KENNEDY ·" (158 px) mide 23vw
+const NOMBRE_MAX = 40; // vw: los nombres largos se achican para que entren las flechas
+const imagenSede = (archivo: string) =>
+  sedesMovil[`../../../assets/tiendas/movil/${archivo}.webp`].default;
+const sedes = ordenMovil.map(([slug, nombre]) => {
+  const tienda = imagenSede(`tienda-${slug}`);
+  const rotulo = imagenSede(`nombre-${slug}`);
+  return {
+    nombre,
+    tienda,
+    rotulo,
+    anchoTienda: +(tienda.width * ESCALA_TIENDA).toFixed(2),
+    anchoNombre: +Math.min(rotulo.width * ESCALA_NOMBRE, NOMBRE_MAX).toFixed(2),
+  };
+});
 ---
 
 <section id="tiendas" class="relative w-full overflow-hidden">
@@ -56,7 +96,7 @@ const anchoReferencia = tiendas1.width;
     src={fondo}
     alt=""
     aria-hidden="true"
-    class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
+    class="tiendas-fondo absolute inset-x-0 bottom-0 w-full object-cover object-top pointer-events-none"
     widths={[1000, 2000, 2976]}
     sizes="100vw"
   />
@@ -75,13 +115,14 @@ const anchoReferencia = tiendas1.width;
   </div>
 
   <!-- Tiendas: todas en el mismo lugar, cambian con un desvanecido -->
-  <div class="tiendas-imagenes absolute inset-x-0 z-10">
+  <div class="tiendas-imagenes absolute inset-x-0 z-10" data-carrusel>
     {
       tiendas.map((tienda, i) => (
         <Image
           src={tienda.src}
           alt={tienda.alt}
-          class:list={["tiendas-imagen absolute h-auto", { visible: i === 0 }]}
+          class:list={["tiendas-imagen carrusel-item absolute h-auto", { visible: i === 0 }]}
+          data-indice={i}
           style={`--ancho-relativo: ${tienda.src.width / anchoReferencia}; --dx-relativo: ${tienda.dx / anchoReferencia}; --dy-relativo: ${tienda.dy / anchoReferencia};`}
           widths={[800, tienda.src.width]}
           sizes="90vw"
@@ -94,20 +135,60 @@ const anchoReferencia = tiendas1.width;
       src={flechaIzquierda}
       alt=""
       aria-hidden="true"
-      class="tiendas-flecha tiendas-flecha-izquierda absolute h-auto pointer-events-none"
+      class="tiendas-flecha tiendas-flecha-izquierda carrusel-flecha-anterior absolute h-auto pointer-events-none"
     />
     <Image
       src={flechaDerecha}
       alt=""
       aria-hidden="true"
-      class="tiendas-flecha tiendas-flecha-derecha absolute h-auto pointer-events-none"
+      class="tiendas-flecha tiendas-flecha-derecha carrusel-flecha-siguiente absolute h-auto pointer-events-none"
     />
 
     <!-- Botones: la sopita muestra las tiendas anteriores y el envase las siguientes -->
-    <button type="button" class="tiendas-boton tiendas-boton-anterior absolute" data-direccion="-1" aria-label="Ver tiendas anteriores">
+    <button type="button" class="tiendas-boton tiendas-boton-anterior carrusel-boton absolute" data-direccion="-1" aria-label="Ver tiendas anteriores">
       <Image src={sopita} alt="" class="w-full h-auto" />
     </button>
-    <button type="button" class="tiendas-boton tiendas-boton-siguiente absolute" data-direccion="1" aria-label="Ver tiendas siguientes">
+    <button type="button" class="tiendas-boton tiendas-boton-siguiente carrusel-boton absolute" data-direccion="1" aria-label="Ver tiendas siguientes">
+      <Image src={envase} alt="" class="w-full h-auto" />
+    </button>
+  </div>
+
+  <!-- MÓVIL: una sede a la vez con su nombre entre las flechas -->
+  <div class="tiendas-movil absolute inset-x-0 top-0 z-10" data-carrusel style={`--nombre-ancho: ${sedes[0].anchoNombre}vw;`}>
+    {
+      sedes.map((sede, i) => (
+        <Image
+          src={sede.tienda}
+          alt={`Sede ${sede.nombre}`}
+          class:list={["tm-tienda carrusel-item absolute h-auto", { visible: i === 0 }]}
+          style={`width: ${sede.anchoTienda}vw;`}
+          data-indice={i}
+          widths={[400, sede.tienda.width]}
+          sizes={`${Math.ceil(sede.anchoTienda)}vw`}
+        />
+      ))
+    }
+    {
+      sedes.map((sede, i) => (
+        <Image
+          src={sede.rotulo}
+          alt=""
+          aria-hidden="true"
+          class:list={["tm-nombre carrusel-item absolute h-auto", { visible: i === 0 }]}
+          style={`width: ${sede.anchoNombre}vw;`}
+          data-indice={i}
+          data-ancho={sede.anchoNombre}
+          widths={[sede.rotulo.width]}
+          sizes={`${Math.ceil(sede.anchoNombre)}vw`}
+        />
+      ))
+    }
+    <Image src={flechaIzquierda} alt="" aria-hidden="true" class="tiendas-flecha tm-flecha tm-flecha-izquierda carrusel-flecha-anterior absolute h-auto pointer-events-none" />
+    <Image src={flechaDerecha} alt="" aria-hidden="true" class="tiendas-flecha tm-flecha tm-flecha-derecha carrusel-flecha-siguiente absolute h-auto pointer-events-none" />
+    <button type="button" class="tiendas-boton tm-boton tm-boton-anterior carrusel-boton absolute" data-direccion="-1" aria-label="Ver la sede anterior">
+      <Image src={sopita} alt="" class="w-full h-auto" />
+    </button>
+    <button type="button" class="tiendas-boton tm-boton tm-boton-siguiente carrusel-boton absolute" data-direccion="1" aria-label="Ver la sede siguiente">
       <Image src={envase} alt="" class="w-full h-auto" />
     </button>
   </div>
@@ -119,13 +200,17 @@ const anchoReferencia = tiendas1.width;
       <h3 class="footer-titulo">Nosotros</h3>
       <h3 class="footer-titulo">Servicios</h3>
       <h3 class="footer-titulo">Síguenos</h3>
-      <Image src={logo} alt="Siete Sopas" class="footer-logo h-auto" />
+      <!-- Logo: vuelve al inicio, con la misma animación que los botones y las redes -->
+      <a href={base} class="footer-boton footer-logo" aria-label="Siete Sopas, volver al inicio">
+        <Image src={logo} alt="Siete Sopas" class="w-full h-auto" />
+      </a>
 
       <!-- Fila 2: enlaces -->
       <ul class="footer-enlaces">
         <li><a href={enlaces.politicaPrivacidad}>Política de Privacidad</a></li>
         <li><a href={enlaces.terminosCondiciones}>Términos y Condiciones</a></li>
         <li><a href={enlaces.datosPersonales}>Tratamiento de Datos Personales</a></li>
+        <li><a href={enlaces.politicaCookies}>Política de Cookies</a></li>
       </ul>
       <ul class="footer-enlaces">
         <li><a href={enlaces.cartaRestaurantes}>Carta de Restaurantes</a></li>
@@ -172,6 +257,9 @@ const anchoReferencia = tiendas1.width;
   #tiendas {
     /* Cuánto se mete Tiendas por debajo de la madera del final de Sabor */
     --tiendas-subir: 3vw;
+    /* Cuánto más abajo empieza la imagen de fondo (el tablón de Sabor tapa el espacio de arriba).
+       Más grande = fondo más abajo. Hasta ~9vw queda escondido detrás del tablón. */
+    --tiendas-fondo-bajar: 3vw;
     /* Altura de la sección (el fondo mide 105.8vw) */
     --tiendas-altura: 105.8vw;
     /* Título: distancia desde el borde superior (el texto lo sigue) y ancho */
@@ -244,6 +332,11 @@ const anchoReferencia = tiendas1.width;
 
     height: var(--tiendas-altura);
     margin-top: calc(-1 * var(--tiendas-subir));
+  }
+
+  .tiendas-fondo {
+    top: var(--tiendas-fondo-bajar);
+    height: calc(100% - var(--tiendas-fondo-bajar));
   }
 
   .tiendas-contenido {
@@ -419,7 +512,8 @@ const anchoReferencia = tiendas1.width;
     text-decoration-color: currentColor;
   }
 
-  .footer-logo {
+  /* (con .footer-boton para que su margen gane sobre el de los botones) */
+  .footer-boton.footer-logo {
     grid-column: 4;
     grid-row: 1 / span 3;
     width: var(--footer-logo-ancho);
@@ -480,6 +574,216 @@ const anchoReferencia = tiendas1.width;
     text-transform: uppercase;
   }
 
+  /* El carrusel móvil no se usa en escritorio */
+  .tiendas-movil {
+    display: none;
+  }
+
+  /* ===== MÓVIL (< 768px): medidas tomadas del prototipo ===== */
+  @media (max-width: 767px) {
+    #tiendas {
+      /* Altura de la sección y del fondo verde */
+      --tiendas-altura: 392vw;
+      /* Título "Tiendas": distancia desde arriba y ancho */
+      --tiendas-titulo-arriba: 40.6vw;
+      --tiendas-titulo-ancho: 46.7vw;
+      /* Texto: separación con el título, tamaño, interlineado y ancho */
+      --tiendas-texto-separacion: 11.5vw;
+      --tiendas-texto-tamano: 4.9vw;
+      --tiendas-texto-interlineado: 1.47;
+      --tiendas-texto-ancho: 77vw;
+      /* Sedes: dónde se apoyan (borde de abajo) y centro horizontal */
+      --tm-tiendas-base: 138vw;
+      --tm-centro: 49vw;
+      /* Fila del nombre: altura del nombre, de las flechas y de la sopita / envase */
+      --tm-nombre-arriba: 152.2vw;
+      --tm-flechas-arriba: 148.5vw;
+      --tm-botones-arriba: 145vw;
+      /* Separación del nombre a las flechas, y de las flechas a la sopita / envase */
+      --tm-flecha-separacion: 3vw;
+      --tm-boton-separacion: 1vw;
+      --tm-flecha-ancho: 16vw;
+      --tm-sopita-ancho: 7.3vw;
+      --tm-envase-ancho: 6vw;
+      /* Footer: dónde empieza y margen izquierdo */
+      --tiendas-footer-arriba: 211vw;
+      --footer-movil-izquierda: 9vw;
+    }
+
+    .tiendas-texto {
+      line-height: var(--tiendas-texto-interlineado);
+    }
+
+    /* El carrusel de escritorio (las 3 sedes juntas) no se usa en móvil */
+    .tiendas-imagenes {
+      display: none;
+    }
+
+    .tiendas-movil {
+      display: block;
+      height: 0;
+    }
+
+    .tm-tienda,
+    .tm-nombre {
+      max-width: none;
+      left: var(--tm-centro);
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity var(--tiendas-animacion-transicion) ease-in-out;
+    }
+
+    .tm-tienda {
+      bottom: calc(-1 * var(--tm-tiendas-base));
+    }
+
+    .tm-nombre {
+      top: var(--tm-nombre-arriba);
+    }
+
+    .tm-tienda.visible,
+    .tm-nombre.visible {
+      opacity: 1;
+    }
+
+    /* Las flechas se corren según el ancho del nombre que se está mostrando */
+    .tm-flecha,
+    .tm-boton {
+      max-width: none;
+      transition: left 0.5s ease, transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .tm-flecha {
+      top: var(--tm-flechas-arriba);
+      width: var(--tm-flecha-ancho);
+    }
+
+    .tm-flecha-izquierda {
+      left: calc(var(--tm-centro) - var(--nombre-ancho) / 2 - var(--tm-flecha-separacion) - var(--tm-flecha-ancho));
+      --direccion-flecha: -1;
+    }
+
+    .tm-flecha-derecha {
+      left: calc(var(--tm-centro) + var(--nombre-ancho) / 2 + var(--tm-flecha-separacion));
+      --direccion-flecha: 1;
+    }
+
+    .tm-boton {
+      top: var(--tm-botones-arriba);
+    }
+
+    .tm-boton-anterior {
+      width: var(--tm-sopita-ancho);
+      left: calc(var(--tm-centro) - var(--nombre-ancho) / 2 - var(--tm-flecha-separacion) - var(--tm-flecha-ancho) - var(--tm-boton-separacion) - var(--tm-sopita-ancho));
+    }
+
+    .tm-boton-siguiente {
+      width: var(--tm-envase-ancho);
+      left: calc(var(--tm-centro) + var(--nombre-ancho) / 2 + var(--tm-flecha-separacion) + var(--tm-flecha-ancho) + var(--tm-boton-separacion));
+    }
+
+    /* ----- Footer en una sola columna ----- */
+    .tiendas-footer {
+      bottom: auto;
+    }
+
+    .footer-grilla {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: var(--footer-movil-izquierda);
+      padding-right: var(--footer-movil-izquierda);
+      position: relative;
+    }
+
+    /* Orden: Nosotros, enlaces, Libro · Servicios, Carta, Facturación · Síguenos, redes */
+    .footer-titulo:nth-of-type(1) { order: 1; }
+    .footer-enlaces:nth-of-type(1) { order: 2; }
+    .footer-boton-libro { order: 3; }
+    .footer-titulo:nth-of-type(2) { order: 4; }
+    .footer-enlaces:nth-of-type(2) { order: 5; }
+    .footer-boton-facturacion { order: 6; }
+    .footer-titulo:nth-of-type(3) { order: 7; }
+    .footer-redes { order: 8; }
+
+    .footer-titulo {
+      font-size: var(--footer-movil-titulo);
+    }
+
+    .footer-titulo:nth-of-type(2),
+    .footer-titulo:nth-of-type(3) {
+      margin-top: var(--footer-movil-titulo-arriba);
+    }
+
+    .footer-enlaces {
+      margin-top: var(--footer-movil-titulo-enlaces);
+      font-size: var(--footer-movil-enlace);
+      line-height: var(--footer-movil-enlace-interlineado);
+    }
+
+    .footer-boton-libro,
+    .footer-boton-facturacion {
+      margin-left: 0;
+      margin-top: var(--footer-movil-enlaces-boton);
+    }
+
+    .footer-boton-libro {
+      width: var(--footer-movil-libro-ancho);
+    }
+
+    .footer-boton-facturacion {
+      width: var(--footer-movil-facturacion-ancho);
+    }
+
+    .footer-redes {
+      gap: var(--footer-movil-redes-separacion);
+      margin-top: var(--footer-movil-titulo-redes);
+    }
+
+    .footer-red-tiktok,
+    .footer-red-instagram,
+    .footer-red-facebook {
+      width: var(--footer-movil-red-ancho);
+    }
+
+    /* Logo a la derecha, con su borde de abajo alineado con las redes */
+    .footer-boton.footer-logo {
+      position: absolute;
+      right: var(--footer-movil-logo-derecha);
+      bottom: var(--footer-movil-logo-abajo);
+      width: var(--footer-movil-logo-ancho);
+      margin-top: 0;
+    }
+
+    .footer-derechos {
+      margin-top: var(--footer-movil-derechos-arriba);
+      padding-left: var(--footer-movil-izquierda);
+      font-size: var(--footer-movil-derechos);
+    }
+
+    #tiendas {
+      /* Footer móvil: tamaños de letra */
+      --footer-movil-titulo: 4.4vw;
+      --footer-movil-enlace: 4vw;
+      --footer-movil-enlace-interlineado: 1.9;
+      --footer-movil-derechos: 3vw;
+      /* Footer móvil: separaciones verticales */
+      --footer-movil-titulo-arriba: 9vw;       /* sobre "Servicios" y "Síguenos" */
+      --footer-movil-titulo-enlaces: 7vw;      /* entre un título y sus enlaces */
+      --footer-movil-enlaces-boton: 6vw;       /* entre los enlaces y el botón */
+      --footer-movil-titulo-redes: 8vw;        /* entre "Síguenos" y las redes */
+      --footer-movil-derechos-arriba: 20vw;    /* entre las redes y "Todos los derechos…" */
+      /* Footer móvil: tamaños de botones, redes y logo */
+      --footer-movil-libro-ancho: 53.8vw;
+      --footer-movil-facturacion-ancho: 35.5vw;
+      --footer-movil-red-ancho: 7.3vw;
+      --footer-movil-redes-separacion: 4.5vw;
+      --footer-movil-logo-ancho: 22.6vw;
+      --footer-movil-logo-derecha: 8.6vw;
+      --footer-movil-logo-abajo: 0vw;
+    }
+  }
+
   @media (min-width: 768px) {
     .tiendas-contenido {
       padding: 0 48px;
@@ -494,36 +798,46 @@ const anchoReferencia = tiendas1.width;
 </style>
 
 <script>
-  // Animación de las tiendas: cada imagen se desvanece mientras aparece la siguiente
-  // (1 → 2 → 3 → 4 → 1 …). Solo corre mientras la sección está en pantalla.
-  // La sopita va a las tiendas anteriores y el envase a las siguientes; al usarlos,
-  // la cuenta para el cambio automático vuelve a empezar.
+  // Carruseles de tiendas: el de escritorio (3 sedes por imagen) y el de móvil (una sede
+  // con su nombre). Cada imagen se desvanece mientras aparece la siguiente. Solo corren
+  // mientras están en pantalla (el que está oculto nunca entra en pantalla, así que no corre).
+  // La sopita va a la anterior y el envase a la siguiente; al usarlos, la cuenta para el
+  // cambio automático vuelve a empezar.
   const seccion = document.querySelector<HTMLElement>("#tiendas");
-  const imagenes = seccion
-    ? [...seccion.querySelectorAll<HTMLElement>(".tiendas-imagen")]
-    : [];
   const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (seccion && imagenes.length > 1) {
-    // Lee un tiempo del CSS en milisegundos. Respeta la unidad: al compilar,
-    // el CSS se minifica y "2500ms" pasa a "2.5s".
-    const leerMs = (nombre: string) => {
-      const valor = getComputedStyle(seccion).getPropertyValue(nombre).trim();
-      const numero = parseFloat(valor) || 0;
-      return valor.endsWith("ms") ? numero : numero * 1000;
-    };
+  // Lee un tiempo del CSS en milisegundos. Respeta la unidad: al compilar,
+  // el CSS se minifica y "2500ms" pasa a "2.5s".
+  const leerMs = (nombre: string) => {
+    if (!seccion) return 0;
+    const valor = getComputedStyle(seccion).getPropertyValue(nombre).trim();
+    const numero = parseFloat(valor) || 0;
+    return valor.endsWith("ms") ? numero : numero * 1000;
+  };
+
+  const iniciarCarrusel = (raiz: HTMLElement) => {
+    // Agrupa las piezas por índice (en móvil, cada sede tiene tienda + nombre)
+    const grupos: HTMLElement[][] = [];
+    raiz.querySelectorAll<HTMLElement>(".carrusel-item").forEach((item) => {
+      const i = Number(item.dataset.indice);
+      (grupos[i] ??= []).push(item);
+    });
+    if (grupos.length < 2) return;
+
     const pausa = leerMs("--tiendas-animacion-pausa");
     const transicion = leerMs("--tiendas-animacion-transicion");
-
     let actual = 0;
     let temporizador: number | undefined;
     let enPantalla = false;
 
-    // Muestra la tienda que está "pasos" más allá (1 = siguiente, -1 = anterior)
+    // Muestra el grupo que está "pasos" más allá (1 = siguiente, -1 = anterior)
     const mover = (pasos: number) => {
-      imagenes[actual].classList.remove("visible");
-      actual = (actual + pasos + imagenes.length) % imagenes.length;
-      imagenes[actual].classList.add("visible");
+      grupos[actual].forEach((el) => el.classList.remove("visible"));
+      actual = (actual + pasos + grupos.length) % grupos.length;
+      grupos[actual].forEach((el) => el.classList.add("visible"));
+      // Móvil: las flechas se corren según el ancho del nombre nuevo
+      const ancho = grupos[actual].find((el) => el.dataset.ancho)?.dataset.ancho;
+      if (ancho) raiz.style.setProperty("--nombre-ancho", `${ancho}vw`);
     };
 
     // (Re)inicia la cuenta para el próximo cambio automático
@@ -540,13 +854,16 @@ const anchoReferencia = tiendas1.width;
     new IntersectionObserver(([entrada]) => {
       enPantalla = entrada.isIntersecting;
       programar(pausa);
-    }).observe(seccion);
+    }).observe(raiz);
 
-    // Botones: cambian de tienda y su flecha da un empujón
-    seccion.querySelectorAll<HTMLButtonElement>(".tiendas-boton").forEach((boton) => {
+    // Botones: cambian de sede y su flecha da un empujón
+    raiz.querySelectorAll<HTMLButtonElement>(".carrusel-boton").forEach((boton) => {
       const direccion = Number(boton.dataset.direccion);
-      const flecha = seccion.querySelector<HTMLElement>(
-        direccion < 0 ? ".tiendas-flecha-izquierda" : ".tiendas-flecha-derecha"
+      const flecha = raiz.querySelector<HTMLElement>(
+        direccion < 0 ? ".carrusel-flecha-anterior" : ".carrusel-flecha-siguiente"
+      );
+      const otra = raiz.querySelector<HTMLElement>(
+        direccion < 0 ? ".carrusel-flecha-siguiente" : ".carrusel-flecha-anterior"
       );
       boton.addEventListener("click", () => {
         mover(direccion);
@@ -561,13 +878,12 @@ const anchoReferencia = tiendas1.width;
       flecha?.addEventListener("animationend", () => {
         if (!flecha.classList.contains("empujon")) return;
         flecha.classList.remove("empujon");
-        const otra = seccion.querySelector<HTMLElement>(
-          direccion < 0 ? ".tiendas-flecha-derecha" : ".tiendas-flecha-izquierda"
-        );
         const [propia] = flecha.getAnimations();
         const [ajena] = otra?.getAnimations() ?? [];
         if (propia && ajena) propia.currentTime = ajena.currentTime;
       });
     });
-  }
+  };
+
+  seccion?.querySelectorAll<HTMLElement>("[data-carrusel]").forEach(iniciarCarrusel);
 </script>

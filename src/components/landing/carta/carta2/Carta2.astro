@@ -3,7 +3,6 @@
 // Assets en src/assets/carta/carta2/ (imagenes, logos, animaciones)
 import { Image } from "astro:assets";
 import fondo from "../../../../assets/carta/carta2/imagenes/fondo.mp4?url";
-import fondoMovil from "../../../../assets/carta/carta2/imagenes/fondo-movil.mp4?url";
 import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
 ---
 
@@ -18,8 +17,7 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
     preload="auto"
     aria-hidden="true"
   >
-    <source src={fondoMovil} type="video/mp4" media="(max-width: 767px)" />
-    <source src={fondo} type="video/mp4" />
+    <source src={fondo} type="video/mp4" media="(min-width: 768px)" />
   </video>
 
   <!-- Botón "Ver" → página de la carta -->
@@ -34,15 +32,15 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
 
 <style>
   /* ===== Ajustes de Carta2 =====
-     Todo está en vw (proporcional al ancho). Móvil: el video se amplía 1.553 veces
-     para que la carta llene el ancho, como en el prototipo. */
+     Todo está en vw (proporcional al ancho). Móvil: el fondo es el video largo
+     (FondoMovil, ya trae el atril con la carta); aquí solo va el botón "Ver". */
   #carta2 {
     /* Cuánto se mete Carta2 por debajo de Carta1 (más grande = más arriba).
        El final de Carta1 se desvanece y deja ver este video. */
-    --carta2-subir: 51.5vw;            /* móvil */
+    --carta2-subir: 0vw;               /* móvil */
     --carta2-subir-md: 29.5vw;         /* escritorio (≥ 768px) */
     /* Altura de la sección (video completo; más chico = se recorta abajo) */
-    --carta2-altura: 116vw;            /* móvil */
+    --carta2-altura: 100vw;            /* móvil */
     --carta2-altura-md: 75vw;          /* escritorio (≥ 768px) */
     /* Video: ancho (el alto sale solo, 4:3) y cuánto se corre a la izquierda */
     --carta2-video-ancho: 155.3vw;     /* móvil */
@@ -51,11 +49,11 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
     --carta2-video-izquierda-md: 0vw;  /* escritorio (≥ 768px) */
     /* Botón "Ver": distancia desde el borde superior, tamaño y corrimiento lateral
        (positivo = derecha) */
-    --carta2-boton-arriba: 1.6vw;      /* móvil */
+    --carta2-boton-arriba: -0.1vw;     /* móvil */
     --carta2-boton-arriba-md: 8.8vw;   /* escritorio (≥ 768px) */
     --carta2-boton-ancho: 81.5vw;      /* móvil (la imagen trae mucho margen: las letras son ~20%) */
     --carta2-boton-ancho-md: 30vw;     /* escritorio (≥ 768px) */
-    --carta2-boton-mover-x: 1.8vw;     /* móvil */
+    --carta2-boton-mover-x: -2.6vw;    /* móvil */
     --carta2-boton-mover-x-md: 0vw;    /* escritorio (≥ 768px) */
     /* Cuánto crece el botón al pasar el mouse (1.1 = 10% más grande) */
     --carta2-boton-hover: 1.1;
@@ -64,8 +62,11 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
     margin-top: calc(-1 * var(--carta2-subir));
   }
 
-  /* El video trae franjas blancas de 6px arriba y abajo: se agranda un poco
-     y la sección (overflow-hidden) recorta ese sobrante */
+  /* Móvil: el video propio no se usa (el fondo es el video largo) */
+  .carta2-video {
+    display: none;
+  }
+
   /* El video trae franjas blancas arriba y abajo: se agranda un poco y la sección
      (overflow-hidden) recorta ese sobrante */
   .carta2-video {
@@ -100,6 +101,10 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
   }
 
   @media (min-width: 768px) {
+    .carta2-video {
+      display: block;
+    }
+
     #carta2 {
       --carta2-subir: var(--carta2-subir-md);
       --carta2-altura: var(--carta2-altura-md);

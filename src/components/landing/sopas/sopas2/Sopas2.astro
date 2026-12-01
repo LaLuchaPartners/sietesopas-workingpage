@@ -3,7 +3,6 @@
 // Assets en src/assets/sopas/sopas2/ (imagenes, logos, animaciones)
 import { Image } from "astro:assets";
 import fondo from "../../../../assets/sopas/sopas2/imagenes/fondo.mp4?url";
-import fondoMovil from "../../../../assets/sopas/sopas2/imagenes/fondo-movil.mp4?url";
 import intermedio from "../../../../assets/sopas/sopas2/imagenes/intermedio.webp";
 import nombres from "../../../../assets/sopas/sopas2/imagenes/nombres.webp";
 ---
@@ -20,8 +19,7 @@ import nombres from "../../../../assets/sopas/sopas2/imagenes/nombres.webp";
       preload="auto"
       aria-hidden="true"
     >
-      <source src={fondoMovil} type="video/mp4" media="(max-width: 767px)" />
-      <source src={fondo} type="video/mp4" />
+      <source src={fondo} type="video/mp4" media="(min-width: 768px)" />
     </video>
   </div>
 
@@ -45,18 +43,19 @@ import nombres from "../../../../assets/sopas/sopas2/imagenes/nombres.webp";
 
 <style>
   /* ===== Ajustes de Sopas2 =====
-     Todo está en vw (proporcional al ancho). Móvil = el mismo armado de escritorio
-     ampliado 1.65 veces: cada valor de móvil es el de escritorio × 1.65. */
+     Todo está en vw (proporcional al ancho). Móvil: el fondo es el video largo
+     (FondoMovil); aquí solo van los nombres. Las variables de video, recorte e intermedio
+     solo se usan en escritorio. */
   #sopas2 {
     /* Cuánto se monta Sopas2 sobre el final de Sopas1 (más grande = más arriba) */
-    --sopas2-subir: 15.18vw;              /* móvil */
+    --sopas2-subir: 0vw;                  /* móvil */
     --sopas2-subir-md: 9.2vw;             /* escritorio (≥ 768px) */
     /* Cuánto se recorta el video ARRIBA (más grande = el video sube y se esconde más) */
     --sopas2-recorte-arriba: 15.18vw;     /* móvil */
     --sopas2-recorte-arriba-md: 9.2vw;    /* escritorio (≥ 768px) */
     /* Altura visible de la sección. Más chico = se recorta más el video ABAJO
        (el video completo mide 75vw; abajo trae una franja rosada) */
-    --sopas2-altura: 105.6vw;             /* móvil */
+    --sopas2-altura: 85vw;                /* móvil */
     --sopas2-altura-md: 64vw;             /* escritorio (≥ 768px) */
     /* Ancho del video y de la imagen intermedio (100vw = ancho de la pantalla) y
        cuánto se corren a la izquierda para quedar centrados */
@@ -72,11 +71,11 @@ import nombres from "../../../../assets/sopas/sopas2/imagenes/nombres.webp";
        arriba: distancia desde el borde superior (más grande = más abajo; puede ser negativo)
        ancho: tamaño de la imagen (más grande = nombres más grandes y más separados)
        mover-x: corre la imagen a los lados (positivo = derecha, negativo = izquierda) */
-    --sopas2-nombres-arriba: -4.79vw;     /* móvil */
+    --sopas2-nombres-arriba: 5.9vw;       /* móvil */
     --sopas2-nombres-arriba-md: -2.9vw;   /* escritorio (≥ 768px) */
-    --sopas2-nombres-ancho: 103.95vw;     /* móvil */
+    --sopas2-nombres-ancho: 78.7vw;       /* móvil */
     --sopas2-nombres-ancho-md: 63vw;      /* escritorio (≥ 768px) */
-    --sopas2-nombres-mover-x: 2.31vw;     /* móvil */
+    --sopas2-nombres-mover-x: 2.2vw;      /* móvil */
     --sopas2-nombres-mover-x-md: 1.4vw;   /* escritorio (≥ 768px) */
 
     height: var(--sopas2-altura);
@@ -104,6 +103,12 @@ import nombres from "../../../../assets/sopas/sopas2/imagenes/nombres.webp";
     z-index: 5;
   }
 
+  /* Móvil: ni el video propio ni la imagen intermedio (el fondo es el video largo) */
+  .sopas2-video,
+  .sopas2-intermedio {
+    display: none;
+  }
+
   .sopas2-nombres {
     top: var(--sopas2-nombres-arriba);
     width: var(--sopas2-nombres-ancho);
@@ -112,6 +117,11 @@ import nombres from "../../../../assets/sopas/sopas2/imagenes/nombres.webp";
   }
 
   @media (min-width: 768px) {
+    .sopas2-video,
+    .sopas2-intermedio {
+      display: block;
+    }
+
     #sopas2 {
       --sopas2-subir: var(--sopas2-subir-md);
       --sopas2-recorte-arriba: var(--sopas2-recorte-arriba-md);

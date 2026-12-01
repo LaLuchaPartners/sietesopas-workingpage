@@ -1,16 +1,39 @@
 ---
 // Sección: Sabor
-// Solo queda el tablón de madera: hace de corte entre Servicio y Tiendas.
+// El tablón de madera hace de corte entre Servicio y Tiendas, y el título
+// "El Sabor de Casa" con su texto va encima del final de Servicio.
 // Assets en src/assets/sabor/ (imagenes, logos, animaciones)
 import { Image } from "astro:assets";
 import tablon from "../../../assets/sabor/imagenes/tablon.webp";
+import titulo from "../../../assets/sabor/imagenes/titulo.webp";
 ---
 
-<section id="sabor" class="relative w-full" aria-hidden="true">
+<section id="sabor" class="relative w-full">
+  <!-- Título y texto: encima del final de Servicio (más arriba que el tablón) -->
+  <div class="sabor-contenido absolute inset-x-0 flex flex-col items-center text-center">
+    <h2 class="sabor-titulo">
+      <Image src={titulo} alt="El Sabor de Casa" class="w-full h-auto" />
+    </h2>
+
+    <div class="sabor-texto flex flex-col">
+      <p>
+        Nuestros fogones nunca se apagan, porque el cariño no tiene horario.
+        Cuidamos cada receta como una herencia para que, en cada cucharada,
+        sientas el sabor de nuestra tierra. Aquí, los ingredientes más sencillos
+        se transforman en ese abrazo calientito que buscas al final del día.
+      </p>
+      <p>
+        En Siete Sopas, el aroma a hogar te avisa que, finalmente, llegaste a
+        casa.
+      </p>
+    </div>
+  </div>
+
   <!-- Tablón: centrado sobre la unión entre Servicio y Tiendas -->
   <Image
     src={tablon}
     alt=""
+    aria-hidden="true"
     class="sabor-tablon absolute h-auto pointer-events-none"
     widths={[800, 1600, 2400, 3307]}
     sizes="100vw"
@@ -18,15 +41,40 @@ import tablon from "../../../assets/sabor/imagenes/tablon.webp";
 </section>
 
 <style>
-  /* ===== Ajustes de Sabor (tablón) =====
-     Todo en vw, así que se ve en la misma proporción en móvil y escritorio. */
+  /* ===== Ajustes de Sabor =====
+     Todo en vw salvo el texto, así que se ve en la misma proporción en móvil y escritorio. */
   #sabor {
     /* Mover el tablón respecto a la unión entre Servicio y Tiendas
        (0vw = centrado en la unión; positivo = más abajo, negativo = más arriba) */
-    --sabor-tablon-mover-y: 0vw;
+    --sabor-tablon-mover-y: 3vw;
     /* Ancho del tablón (100% = todo el ancho; más grande = crece hacia los dos lados,
        lo que sobra a los costados se recorta). A 100% mide 12.7vw de alto. */
     --sabor-tablon-ancho: 100%;
+    /* Título y texto: distancia desde el FINAL del texto hasta la unión con el tablón.
+       Más grande = todo el bloque más arriba. El bloque se apoya desde abajo: si el texto
+       ocupa más líneas (pantallas más angostas), el título sube solo y nunca queda
+       tapado por el tablón (el tablón llega 6.35vw por encima de la unión). */
+    --sabor-bloque-subir: 61vw;          /* móvil (debajo de los platos del fondo largo) */
+    --sabor-bloque-subir-md: 7.5vw;      /* escritorio (≥ 768px) */
+    /* Ancho del título */
+    --sabor-titulo-ancho: 79.3vw;        /* móvil */
+    --sabor-titulo-ancho-md: 45vw;       /* escritorio (≥ 768px) */
+    /* Separación entre el título y el texto */
+    --sabor-texto-separacion: 19.2vw;    /* móvil */
+    --sabor-texto-separacion-md: 6vw;    /* escritorio (≥ 768px) */
+    /* Tamaño del texto (1rem = 16px) */
+    --sabor-texto-tamano: 4.9vw;         /* móvil */
+    --sabor-texto-tamano-md: 1.4rem;     /* escritorio (≥ 768px) */
+    /* Ancho máximo del texto */
+    --sabor-texto-ancho: 81.5vw;         /* móvil */
+    /* Interlineado y espacio entre los dos párrafos */
+    --sabor-texto-interlineado: 1.494;   /* móvil */
+    --sabor-texto-interlineado-md: 1.9;  /* escritorio (≥ 768px) */
+    --sabor-parrafos-separacion: 6.4vw;  /* móvil */
+    --sabor-parrafos-separacion-md: 24px; /* escritorio (≥ 768px) */
+    --sabor-texto-ancho-md: 66vw;        /* escritorio (≥ 768px) */
+    /* Color del texto */
+    --sabor-color: #f3ead8;
 
     /* La sección no ocupa espacio: el tablón flota sobre la unión.
        z-index para que quede encima de Servicio y de Tiendas. */
@@ -36,11 +84,49 @@ import tablon from "../../../assets/sabor/imagenes/tablon.webp";
     overflow-x: clip;
   }
 
+  .sabor-contenido {
+    bottom: var(--sabor-bloque-subir);
+    padding: 0 24px;
+  }
+
+  .sabor-titulo {
+    width: var(--sabor-titulo-ancho);
+  }
+
+  .sabor-texto {
+    width: 100%;
+    max-width: var(--sabor-texto-ancho);
+    margin-top: var(--sabor-texto-separacion);
+    color: var(--sabor-color);
+    font-size: var(--sabor-texto-tamano);
+    line-height: var(--sabor-texto-interlineado);
+    gap: var(--sabor-parrafos-separacion);
+  }
+
   .sabor-tablon {
     top: var(--sabor-tablon-mover-y);
     left: 50%;
     width: var(--sabor-tablon-ancho);
     max-width: none;
     transform: translate(-50%, -50%);
+  }
+
+  @media (min-width: 768px) {
+    .sabor-titulo {
+      width: var(--sabor-titulo-ancho-md);
+    }
+
+    .sabor-contenido {
+      bottom: var(--sabor-bloque-subir-md);
+      padding: 0 48px;
+    }
+
+    .sabor-texto {
+      max-width: var(--sabor-texto-ancho-md);
+      margin-top: var(--sabor-texto-separacion-md);
+      font-size: var(--sabor-texto-tamano-md);
+      line-height: var(--sabor-texto-interlineado-md);
+      gap: var(--sabor-parrafos-separacion-md);
+    }
   }
 </style>

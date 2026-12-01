@@ -1,0 +1,106 @@
+---
+// Fondo de la versión MÓVIL desde Esencia hasta el final de Servicio (antes de Tiendas).
+// Es "Video 1.mp4" (src/assets/servicio/imagenes/) reeditado y cortado en 6 tramos de menos
+// de 4096 px de alto, porque los celulares no reproducen videos tan altos en una sola pieza.
+// Los tramos van uno debajo del otro y forman una sola imagen de 1198×17592 px.
+// Solo se muestra en móvil (< 768px); en escritorio no se descarga.
+import tramo1 from "../../assets/fondo-movil/fondo-movil-1.mp4?url";
+import tramo2 from "../../assets/fondo-movil/fondo-movil-2.mp4?url";
+import tramo3 from "../../assets/fondo-movil/fondo-movil-3.mp4?url";
+import tramo4 from "../../assets/fondo-movil/fondo-movil-4.mp4?url";
+import tramo5 from "../../assets/fondo-movil/fondo-movil-5.mp4?url";
+import tramo6 from "../../assets/fondo-movil/fondo-movil-6.mp4?url";
+
+// y = dónde empieza cada tramo y alto = cuánto mide, en px del video (1198 de ancho).
+// Cada tramo trae 4 px de más abajo para que no quede una línea entre uno y otro.
+const ANCHO = 1198;
+const tramos = [
+  { src: tramo1, y: 0, alto: 3704 },
+  { src: tramo2, y: 3700, alto: 2554 },
+  { src: tramo3, y: 6250, alto: 2754 },
+  { src: tramo4, y: 9000, alto: 2304 },
+  { src: tramo5, y: 11300, alto: 3304 },
+  { src: tramo6, y: 14600, alto: 2992 },
+];
+const vw = (px: number) => `${(px / ANCHO) * 100}vw`;
+---
+
+<div class="fondo-movil" aria-hidden="true">
+  {
+    tramos.map((tramo) => (
+      <video
+        class="fondo-movil-tramo"
+        data-src={tramo.src}
+        style={`top: ${vw(tramo.y)}; height: ${vw(tramo.alto)};`}
+        muted
+        loop
+        playsinline
+        preload="none"
+      />
+    ))
+  }
+</div>
+
+<style>
+  /* Ocupa todo el alto del fondo (17592 px → 1468.4vw) detrás de las secciones */
+  .fondo-movil {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100vw * 17592 / 1198);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .fondo-movil-tramo {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    object-fit: fill;
+  }
+
+  @media (min-width: 768px) {
+    .fondo-movil {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Cada tramo se carga y se reproduce solo cuando está cerca de la pantalla, y se pausa
+  // cuando se aleja. Todos siguen el mismo reloj, así las uniones entre tramos calzan.
+  const movil = window.matchMedia("(max-width: 767px)");
+  const tramos = [...document.querySelectorAll<HTMLVideoElement>(".fondo-movil-tramo")];
+  const inicio = performance.now();
+
+  const sincronizar = (video: HTMLVideoElement) => {
+    if (!video.duration || Number.isNaN(video.duration)) return;
+    const t = ((performance.now() - inicio) / 1000) % video.duration;
+    if (Math.abs(video.currentTime - t) > 0.15) video.currentTime = t;
+  };
+
+  const activar = (video: HTMLVideoElement) => {
+    if (!video.src) {
+      video.src = video.dataset.src!;
+      video.addEventListener("loadedmetadata", () => sincronizar(video), { once: true });
+    } else {
+      sincronizar(video);
+    }
+    video.play().catch(() => {});
+  };
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const entrada of entradas) {
+        const video = entrada.target as HTMLVideoElement;
+        if (entrada.isIntersecting && movil.matches) activar(video);
+        else if (video.src) video.pause();
+      }
+    },
+    // Empieza a cargar un poco antes de que el tramo llegue a la pantalla
+    { rootMargin: "60% 0px" }
+  );
+  tramos.forEach((video) => observador.observe(video));
+</script>
