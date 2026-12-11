@@ -1,5 +1,5 @@
 ---
-// Plantilla de las vistas legales (/politica y /cookies): fondo verde de Tiendas,
+// Plantilla de las vistas legales (/politica, /terminos, /promociones y /cookies): fondo verde de Tiendas,
 // fuente de la web, flecha para volver al inicio y logo de Siete Sopas.
 import Layout from "../../layouts/Layout.astro";
 import { Image, getImage } from "astro:assets";
@@ -112,6 +112,17 @@ const fondo = await getImage({ src: fondoVerde, width: 2000, format: "webp" });
     margin: 1.6rem 0 0.6rem;
     color: var(--legal-acento);
     font-size: 1.08em;
+  }
+
+  .legal-contenido :global(h4) {
+    margin: 1.4rem 0 0.6rem;
+    color: var(--legal-acento);
+    font-size: 1em;
+  }
+
+  /* Al saltar a una sección (ej. #cookies) el título no queda tapado por la flecha de volver */
+  .legal-contenido :global([id]) {
+    scroll-margin-top: 6rem;
   }
 
   .legal-contenido :global(p) {

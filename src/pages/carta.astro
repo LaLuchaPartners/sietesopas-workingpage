@@ -188,10 +188,14 @@ const paginasMovil = [
     --hoja-ancho: 75.75%;
     --hoja-arriba: 5.66%;
     --hoja-alto: 88.29%;
-    /* Botones de flecha: tamaño, distancia al borde, altura (50% = al medio) y colores */
-    --flecha-ancho: 9.5%;
-    --flecha-borde: 1%;
-    --flecha-altura: 50%;
+    /* Tamaño del marco: más de 100vw lo acerca (la hoja se ve más grande y el borde rojo
+       de los costados queda fuera de la pantalla). 100vw = el marco entero. */
+    --carta-movil-ancho: 118vw;
+    /* Botones de flecha (fijos en los costados de la pantalla): tamaño, distancia al borde,
+       altura (50% = al medio de la pantalla) y colores */
+    --flecha-ancho: 10vw;
+    --flecha-borde: 2.5vw;
+    --flecha-altura: 50svh;
     --flecha-fondo: var(--boton-fondo);
     --flecha-color: var(--boton-color);
     /* Cuánto crecen al tocarlas / pasar el mouse */
@@ -216,8 +220,10 @@ const paginasMovil = [
     opacity: 1;
   }
 
-  /* Círculo crema con borde rojo y flecha roja gruesa: se distingue sobre el borde y la hoja */
+  /* Círculo crema con borde rojo y flecha roja gruesa: se distingue sobre el borde y la hoja.
+     Fijos en la pantalla: siempre a mano aunque se haga scroll por la carta. */
   .carta-movil-flecha {
+    position: fixed;
     top: var(--flecha-altura);
     width: var(--flecha-ancho);
     aspect-ratio: 1;
@@ -269,15 +275,21 @@ const paginasMovil = [
   }
 
   @media (max-width: 767px) {
-    /* En móvil se ve el marco vertical (entero en la pantalla) en vez del horizontal */
+    /* En móvil se ve el marco vertical (acercado) en vez del horizontal */
     .vista-carta-marco {
       display: none;
     }
 
     .carta-movil {
       display: block;
-      width: min(100vw, calc(100svh * 1200 / 2595));
+      flex: none;
+      width: var(--carta-movil-ancho);
       aspect-ratio: 1200 / 2595;
+    }
+
+    /* El marco es más ancho que la pantalla: se recorta a los costados sin scroll lateral */
+    #vista-carta {
+      overflow-x: clip;
     }
   }
 

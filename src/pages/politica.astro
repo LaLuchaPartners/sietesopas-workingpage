@@ -3,7 +3,7 @@
 // Texto tomado de "POLÍTICA DE PRIVACIDAD Y PROTECCIÓN DE DATOS PERSONALES.docx" (Lucha Partners S.A.C.)
 // (los comentarios internos del documento de Word no se publican)
 import VistaLegal from "../components/legal/VistaLegal.astro";
-const base = import.meta.env.BASE_URL;
+import ContenidoCookies from "../components/legal/ContenidoCookies.astro";
 ---
 
 <VistaLegal
@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL;
   <p>
     Asimismo, podremos recopilar información técnica relacionada con la navegación, como
     direcciones IP, identificadores de dispositivos y datos obtenidos mediante cookies, conforme a
-    nuestra <a href={`${base}cookies`}>Política de Cookies</a>.
+    nuestra <a href="#cookies">Política de Cookies</a>.
   </p>
   <p>
     El tratamiento de los datos personales se realizará para finalidades previamente informadas y
@@ -229,7 +229,7 @@ const base = import.meta.env.BASE_URL;
   </ul>
   <p>
     La recopilación de información mediante cookies se realizará conforme a nuestra
-    <a href={`${base}cookies`}>Política de Cookies</a> y, cuando corresponda, con el
+    <a href="#cookies">Política de Cookies</a> y, cuando corresponda, con el
     consentimiento del usuario.
   </p>
 
@@ -407,4 +407,7 @@ const base = import.meta.env.BASE_URL;
       <a href="mailto:anai.salazar@lalucha.com.pe">anai.salazar@lalucha.com.pe</a>
     </li>
   </ul>
+
+  <h2 id="cookies">11. Política de cookies</h2>
+  <ContenidoCookies anidado />
 </VistaLegal>
