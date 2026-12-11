@@ -5,8 +5,10 @@ import { Image } from "astro:assets";
 import fondo from "../../../assets/servicio/imagenes/fondo.mp4?url";
 import intermedio from "../../../assets/servicio/imagenes/intermedio.webp";
 import titulo from "../../../assets/servicio/imagenes/titulo.webp";
-// MÓVIL: nubes con los vegetales y el cielo difuminado (une Carta con Servicio)
-import nubesMovil from "../../../assets/servicio/imagenes/nubes-movil.webp";
+// MÓVIL: franja de nubes con los vegetales ("menjunjes"), sobre el final del atril de Carta
+import nubesMovil from "../../../assets/servicio/imagenes/menjunjes-movil.webp";
+// MÓVIL: franja de nubes oscuras que tapa la línea recta del cielo antes de las nubes del final
+import nubesOscuras from "../../../assets/sabor/imagenes/nubes-oscuras-movil.webp";
 import fotoEmpanadas from "../../../assets/servicio/imagenes/foto-empanadas.webp";
 import fotoSopas from "../../../assets/servicio/imagenes/foto-sopas.webp";
 import fotoChefPlatos from "../../../assets/servicio/imagenes/foto-chef-platos.webp";
@@ -88,7 +90,17 @@ const grupos = [
     alt=""
     aria-hidden="true"
     class="servicio-nubes-movil absolute left-0 w-full h-auto pointer-events-none"
-    widths={[800, 1200, 1608]}
+    widths={[800, 1200, 1400]}
+    sizes="100vw"
+  />
+
+  <!-- MÓVIL: nubes oscuras sobre la línea del cielo, al final de la sección (antes del tablón) -->
+  <Image
+    src={nubesOscuras}
+    alt=""
+    aria-hidden="true"
+    class="servicio-nubes-oscuras absolute left-0 w-full h-auto pointer-events-none"
+    widths={[800, 1200, 1400]}
     sizes="100vw"
   />
 
@@ -152,7 +164,7 @@ const grupos = [
     --servicio-titulo-arriba: 34.3vw;     /* móvil */
     --servicio-titulo-arriba-md: 17.5vw;  /* escritorio (≥ 768px) */
     --servicio-titulo-ancho: 51vw;        /* móvil */
-    --servicio-titulo-ancho-md: 23vw;     /* escritorio (≥ 768px) */
+    --servicio-titulo-ancho-md: calc(24.8vw * var(--titulos-escala)); /* escritorio (≥ 768px) */
     /* Separación entre el título y el texto */
     --servicio-texto-separacion: 10.7vw;   /* móvil */
     --servicio-texto-separacion-md: 4vw;   /* escritorio (≥ 768px) */
@@ -166,10 +178,13 @@ const grupos = [
     --servicio-texto-interlineado-md: 1.9; /* escritorio (≥ 768px) */
     /* MÓVIL: nubes con vegetales. arriba = distancia desde el borde superior de Servicio
        (negativo = se sube sobre el atril de Carta) */
-    --servicio-nubes-arriba: -23.4vw;
+    --servicio-nubes-arriba: -25.83vw;
+    /* MÓVIL: nubes oscuras del final (distancia desde el borde superior de Servicio).
+       Su parte más densa cae sobre la línea recta del cielo, a 552.8vw. */
+    --servicio-nubes-oscuras-arriba: 507.07vw;
     /* MÓVIL: neblina debajo de las nubes (desde dónde empieza, medido desde el borde de
        arriba de las nubes, y cuánto mide). Tapa el corte entre el atril y el cielo. */
-    --servicio-niebla-desde: 10vw;
+    --servicio-niebla-desde: 12.43vw;
     --servicio-niebla-alto: 22vw;
     --servicio-niebla-color: 214, 216, 222;
     --servicio-texto-ancho-md: 66vw;       /* escritorio (≥ 768px) */
@@ -242,6 +257,12 @@ const grupos = [
     z-index: 1;
   }
 
+  .servicio-nubes-oscuras {
+    max-width: none;
+    top: var(--servicio-nubes-oscuras-arriba);
+    z-index: 1;
+  }
+
   .servicio-nubes-movil {
     max-width: none;
     top: var(--servicio-nubes-arriba);
@@ -300,7 +321,8 @@ const grupos = [
     }
 
     .servicio-nubes-movil,
-    .servicio-niebla-movil {
+    .servicio-niebla-movil,
+    .servicio-nubes-oscuras {
       display: none;
     }
 

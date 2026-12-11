@@ -4,6 +4,8 @@
 import { Image } from "astro:assets";
 import fondo from "../../../../assets/carta/carta2/imagenes/fondo.mp4?url";
 import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
+// ESCRITORIO: la carta que va sobre el papel en blanco del atril del video
+import cartaAtril from "../../../../assets/carta/carta2/imagenes/carta-atril.webp";
 ---
 
 <section id="carta2" class="relative w-full overflow-hidden">
@@ -19,6 +21,15 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
   >
     <source src={fondo} type="video/mp4" media="(min-width: 768px)" />
   </video>
+
+  <!-- ESCRITORIO: la carta, encima del papel en blanco del atril -->
+  <Image
+    src={cartaAtril}
+    alt="Carta de Siete Sopas: Los Clásicos, Criollos de siempre, Sopa del Día, Para picar y De la parrilla"
+    class="carta2-carta absolute pointer-events-none"
+    widths={[800, 1200, 1600, 2400]}
+    sizes="59vw"
+  />
 
   <!-- Botón "Ver" → página de la carta -->
   <a
@@ -38,6 +49,10 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
     /* Cuánto se mete Carta2 por debajo de Carta1 (más grande = más arriba).
        El final de Carta1 se desvanece y deja ver este video. */
     --carta2-subir: 0vw;               /* móvil */
+    /* ESCRITORIO: carta sobre el atril (posición desde la izquierda y desde arriba, y ancho) */
+    --carta2-carta-izquierda: 20.87vw;
+    --carta2-carta-arriba: 19.91vw;
+    --carta2-carta-ancho: 58.41vw;
     --carta2-subir-md: 29.5vw;         /* escritorio (≥ 768px) */
     /* Altura de la sección (video completo; más chico = se recorta abajo) */
     --carta2-altura: 100vw;            /* móvil */
@@ -100,9 +115,25 @@ import botonVer from "../../../../assets/carta/carta2/imagenes/boton-ver.webp";
     outline: none;
   }
 
+  /* La carta del atril solo va en escritorio (en móvil el fondo largo ya la trae) */
+  .carta2-carta {
+    display: none;
+  }
+
   @media (min-width: 768px) {
     .carta2-video {
       display: block;
+    }
+
+    /* Carta sobre el atril: medida sobre el video (2224×1668) para que su marco quede
+       donde estaba el de la carta anterior. Son vw porque el video ocupa todo el ancho. */
+    .carta2-carta {
+      display: block;
+      left: var(--carta2-carta-izquierda);
+      top: var(--carta2-carta-arriba);
+      width: var(--carta2-carta-ancho);
+      max-width: none;
+      height: auto;
     }
 
     #carta2 {

@@ -4,7 +4,7 @@
 import { Image } from "astro:assets";
 import fondo from "../../../assets/giro/imagenes/fondo.mp4?url";
 import fondoMovil from "../../../assets/giro/imagenes/fondo-movil.mp4?url";
-import logo from "../../../assets/giro/logos/siete-sopas-logo.webp";
+import logo from "../../../assets/giro/logos/siete-sopas-logo.svg";
 import delivery from "../../../assets/giro/logos/delivery.webp";
 
 // Enlace del botón de delivery (PedidosYa). Falta definir la URL de la tienda.
@@ -31,7 +31,7 @@ const pedidosYa = "#";
   <header class="giro-header relative z-10 flex items-start justify-between">
     <Image
       src={logo}
-      alt="Siete Sopas 24 horas"
+      alt="Siete Sopas"
       class="giro-logo h-auto drop-shadow-lg"
       loading="eager"
     />
@@ -65,8 +65,14 @@ const pedidosYa = "#";
        ancho: tamaño del video (100vw = ancho de la pantalla; el alto sale solo, 4:3)
        izquierda / arriba: cuánto se corre (negativo = hacia la izquierda / arriba) */
     --giro-video-ancho: 358vw;
-    --giro-video-izquierda: -138vw;
+    --giro-video-izquierda: -136.8vw; /* con esto el sol queda justo al centro */
     --giro-video-arriba: -7.3vw;
+    /* Dónde está el centro del sol dentro del video (0 = borde izquierdo, 1 = derecho).
+       Se usa en escritorio para centrar el sol en la pantalla. */
+    --giro-sol-x: 0.522;
+    /* ESCRITORIO: cuánto se agranda el video para poder correrlo sin dejar un hueco
+       (100% = ancho de la pantalla). Tiene que ser al menos 100% + 2 × (sol-x − 0.5) × 100%. */
+    --giro-video-ancho-md: 104.8%;
     /* ESCRITORIO: solo aplica cuando el video se recorta (altura menor a 75vw):
        0% = se ve la parte de arriba, 50% = centro, 100% = parte de abajo */
     --giro-foco: 35%;
@@ -78,8 +84,8 @@ const pedidosYa = "#";
     --giro-header-arriba-md: 60px;    /* escritorio (≥ 768px) */
     --giro-header-lados: 7vw;         /* móvil */
     --giro-header-lados-md: 64px;     /* escritorio (≥ 768px) */
-    --giro-logo-ancho: 29.6vw;        /* móvil */
-    --giro-logo-ancho-md: 250px;      /* escritorio (≥ 768px) */
+    --giro-logo-ancho: 30.9vw;        /* móvil */
+    --giro-logo-ancho-md: 261px;      /* escritorio (≥ 768px) */
     --giro-pedidos-ancho: 37.3vw;     /* móvil */
     --giro-pedidos-ancho-md: 370px;   /* escritorio (≥ 768px) */
     /* Cuánto más abajo que el logo va el botón de PedidosYa */
@@ -132,11 +138,12 @@ const pedidosYa = "#";
     }
 
     /* Escritorio: el video se extiende por arriba y por abajo de la sección
-       (la sección oculta lo que sobra), así no se ven las franjas blancas */
+       (la sección oculta lo que sobra), así no se ven las franjas blancas.
+       Va un poco más ancho que la pantalla y corrido para que el sol quede centrado. */
     .giro-video {
       top: calc(-1 * var(--giro-subir));
-      left: 0;
-      width: 100%;
+      left: calc(50% - var(--giro-video-ancho-md) * var(--giro-sol-x));
+      width: var(--giro-video-ancho-md);
       height: calc(100% + 2 * var(--giro-subir));
       aspect-ratio: auto;
       object-position: center var(--giro-foco);

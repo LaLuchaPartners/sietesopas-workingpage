@@ -124,6 +124,26 @@ const fondo = await getImage({ src: fondoVerde, width: 2000, format: "webp" });
     list-style: disc;
   }
 
+  /* Listas con letras: a), b), c)… */
+  .legal-contenido :global(ol.lista-letras) {
+    margin: 0 0 1rem;
+    padding-left: 1.8rem;
+    list-style: none;
+    counter-reset: letra;
+  }
+
+  .legal-contenido :global(ol.lista-letras > li) {
+    position: relative;
+    counter-increment: letra;
+  }
+
+  .legal-contenido :global(ol.lista-letras > li)::before {
+    content: counter(letra, lower-alpha) ")";
+    position: absolute;
+    left: -1.6rem;
+    color: var(--legal-acento);
+  }
+
   .legal-contenido :global(li) {
     margin-bottom: 0.25rem;
   }

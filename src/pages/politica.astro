@@ -1,31 +1,71 @@
 ---
-// Vista: Política de Protección de Datos Personales de Clientes
-// Texto tomado de "PROTECCION DATOS PERSONALES_.pdf" (Lucha Partners S.A.C.)
+// Vista: Política de Privacidad y Protección de Datos Personales
+// Texto tomado de "POLÍTICA DE PRIVACIDAD Y PROTECCIÓN DE DATOS PERSONALES.docx" (Lucha Partners S.A.C.)
+// (los comentarios internos del documento de Word no se publican)
 import VistaLegal from "../components/legal/VistaLegal.astro";
+const base = import.meta.env.BASE_URL;
 ---
 
 <VistaLegal
-  titulo="Política de Protección de Datos Personales de Clientes"
-  descripcion="Cómo Lucha Partners S.A.C. trata los datos personales de sus clientes y usuarios."
+  titulo="Política de Privacidad y Protección de Datos Personales"
+  descripcion="Cómo Lucha Partners S.A.C. recopila, usa, conserva y comparte los datos personales de sus clientes y usuarios."
 >
+  <h2>Introducción</h2>
   <p>
-    La presente Política de Protección de Datos Personales regula el tratamiento de los datos
-    personales recopilados por LUCHA PARTNERS S.A.C., identificada con RUC No. 20600593685, a
-    través de sus sitios web, aplicaciones, plataformas digitales, formularios, canales de
-    atención, establecimientos comerciales y demás medios habilitados para la interacción con sus
-    clientes y usuarios.
+    <strong>LUCHA PARTNERS S.A.C.</strong> (en adelante, “LUCHA PARTNERS”), identificada con RUC
+    No. 20600593685, con domicilio en Jr. Manuel Gonzales Prada No. 500, distrito de Surquillo,
+    provincia y departamento de Lima, reconoce la importancia de proteger la privacidad y los datos
+    personales de sus clientes y usuarios.
   </p>
   <p>
-    El tratamiento de datos personales se realiza de conformidad con la Ley No. 29733, Ley de
-    Protección de Datos Personales, su Reglamento aprobado por Decreto Supremo No. 016-2024-JUS, y
-    las demás disposiciones que resulten aplicables en materia de protección de datos personales.
+    En cumplimiento de la Ley No. 29733, Ley de Protección de Datos Personales, su Reglamento
+    aprobado mediante Decreto Supremo No. 016-2024-JUS y demás disposiciones aplicables, LUCHA
+    PARTNERS adopta medidas técnicas, organizativas y legales destinadas a garantizar el
+    tratamiento adecuado y seguro de los datos personales.
   </p>
   <p>
-    LUCHA PARTNERS S.A.C., con domicilio en Jr. Manuel Gonzales Prada No. 500, distrito de
-    Surquillo, provincia y departamento de Lima, actúa como responsable del tratamiento de los
-    datos personales recopilados a través de los canales antes indicados, los cuales serán
-    incorporados en los bancos de datos personales que correspondan, debidamente registrados ante
-    la Autoridad Nacional de Protección de Datos Personales cuando así resulte exigible.
+    La presente Política de Privacidad y de Protección de Datos Personales (en adelante, la
+    “Política”) tiene por finalidad informar cómo recopilamos, utilizamos, conservamos y
+    compartimos la información personal proporcionada a través de nuestros sitios web,
+    formularios, canales digitales y establecimientos comerciales, así como los mecanismos
+    disponibles para ejercer los derechos reconocidos por la normativa vigente.
+  </p>
+  <p>
+    En ese sentido, la presente Política regula el tratamiento de los datos personales
+    recopilados por LUCHA PARTNERS S.A.C., identificada con RUC No. 20600593685, a través de sus
+    sitios web, aplicaciones, plataformas digitales, formularios, canales de atención,
+    establecimientos comerciales y demás medios habilitados para la interacción con sus clientes y
+    usuarios.
+  </p>
+  <p>
+    Esta Política resulta aplicable a las marcas y establecimientos administrados por LUCHA
+    PARTNERS, incluyendo La Lucha Sanguchería Criolla, Siete Sopas, Paco Yonque y Fuente de Soda,
+    según corresponda.
+  </p>
+  <p>
+    Al utilizar nuestras páginas web, formularios, canales de atención y demás medios habilitados,
+    podremos recopilar información personal necesaria para atender sus solicitudes y brindarle
+    nuestros productos y servicios.
+  </p>
+  <p>
+    Los datos recopilados podrán incluir nombres y apellidos, documento de identidad, teléfono,
+    correo electrónico, dirección, fecha de nacimiento, información relacionada con pedidos,
+    consumos, consultas, preferencias y reclamos.
+  </p>
+  <p>
+    Asimismo, podremos recopilar información técnica relacionada con la navegación, como
+    direcciones IP, identificadores de dispositivos y datos obtenidos mediante cookies, conforme a
+    nuestra <a href={`${base}cookies`}>Política de Cookies</a>.
+  </p>
+  <p>
+    El tratamiento de los datos personales se realizará para finalidades previamente informadas y
+    sobre la base del consentimiento del titular o de las demás condiciones que permitan su
+    tratamiento conforme a ley.
+  </p>
+  <p>
+    Cuando corresponda, podremos utilizar información sobre preferencias de consumo e interacción
+    con nuestros canales digitales para mejorar nuestros servicios y ofrecer comunicaciones
+    comerciales, siempre que contemos con la autorización requerida.
   </p>
 
   <h2>1. Objetivo</h2>
@@ -189,8 +229,8 @@ import VistaLegal from "../components/legal/VistaLegal.astro";
   </ul>
   <p>
     La recopilación de información mediante cookies se realizará conforme a nuestra
-    <a href={`${import.meta.env.BASE_URL}cookies`}>Política de Cookies</a> y, cuando corresponda,
-    con el consentimiento del usuario.
+    <a href={`${base}cookies`}>Política de Cookies</a> y, cuando corresponda, con el
+    consentimiento del usuario.
   </p>
 
   <h3>3.7. Imágenes y videovigilancia</h3>
@@ -264,23 +304,35 @@ import VistaLegal from "../components/legal/VistaLegal.astro";
     bloqueados, anonimizados o sometidos al tratamiento que corresponda conforme a ley.
   </p>
 
-  <h2>6. Seguridad y confidencialidad</h2>
+  <h2>6. Seguridad y compartición de la información</h2>
   <p>
     LUCHA PARTNERS S.A.C. adopta medidas técnicas y legales razonables destinadas a proteger los
     datos personales frente a pérdida, acceso no autorizado, alteración, divulgación, destrucción o
     cualquier otra forma de tratamiento indebido.
   </p>
   <p>
-    Asimismo, el acceso a los datos personales se encuentra limitado al personal, clientes,
-    proveedores o terceros que requieran acceder a dicha información para el cumplimiento de las
-    finalidades autorizadas y que se encuentren sujetos a las correspondientes obligaciones de
-    confidencialidad y seguridad.
+    LUCHA PARTNERS podrá compartir datos personales, cuando resulte necesario y conforme a la
+    normativa aplicable, con proveedores y terceros que participen en la prestación de nuestros
+    servicios, incluyendo:
+  </p>
+  <ul>
+    <li>Proveedores de alojamiento web, almacenamiento en la nube y soporte tecnológico.</li>
+    <li>Proveedores de servicios informáticos, publicidad y comunicaciones digitales.</li>
+    <li>Plataformas de procesamiento de pagos.</li>
+    <li>Plataformas de intermediación de pedidos y servicios de delivery, como PedidosYa, según corresponda.</li>
+    <li>Autoridades administrativas, judiciales o entidades públicas, cuando exista una obligación legal.</li>
+  </ul>
+  <p>
+    Estos terceros podrán encontrarse dentro o fuera del territorio peruano, en cuyo caso se
+    observarán las disposiciones aplicables al tratamiento y flujo transfronterizo de datos
+    personales.
   </p>
   <p>
-    No obstante, ningún sistema de transmisión o almacenamiento de información puede garantizar una
-    seguridad absoluta, por lo que LUCHA PARTNERS S.A.C. implementará medidas razonables y
-    proporcionales al riesgo asociado al tratamiento de la información.
+    LUCHA PARTNERS procurará que los terceros que traten información por su cuenta mantengan las
+    medidas de seguridad y confidencialidad correspondientes y utilicen los datos únicamente para
+    las finalidades autorizadas.
   </p>
+  <p><strong>LUCHA PARTNERS no vende ni comercializa los datos personales de sus clientes y usuarios.</strong></p>
 
   <h2>7. Modificaciones a la política</h2>
   <p>
@@ -302,4 +354,57 @@ import VistaLegal from "../components/legal/VistaLegal.astro";
     Por ello, recomendamos revisar periódicamente esta Política a fin de mantenerse informado sobre
     las condiciones aplicables al tratamiento de sus datos personales.
   </p>
+
+  <h2>8. Menores de edad</h2>
+  <p>
+    LUCHA PARTNERS no dirige sus actividades de recopilación de datos personales a menores de edad
+    ni solicita deliberadamente información personal de estos a través de sus páginas web.
+  </p>
+  <p>
+    Cuando resulte necesario tratar datos personales de menores de edad, se observarán las
+    condiciones de consentimiento y demás garantías establecidas en la normativa aplicable,
+    considerando su edad y las facultades de sus padres o representantes legales.
+  </p>
+  <p>
+    Si identificamos que se han recopilado datos personales de un menor de edad sin cumplir los
+    requisitos legales correspondientes, adoptaremos las medidas necesarias para regularizar o
+    cesar dicho tratamiento, según corresponda.
+  </p>
+
+  <h2>9. Seguridad de los datos personales</h2>
+  <p>
+    LUCHA PARTNERS implementa medidas técnicas, organizativas y legales destinadas a garantizar la
+    confidencialidad, integridad y disponibilidad de los datos personales que trata.
+  </p>
+  <p>
+    Los datos serán conservados únicamente durante el tiempo necesario para cumplir las
+    finalidades que justificaron su recopilación y las obligaciones legales aplicables.
+  </p>
+
+  <h2>10. Contacto para protección de datos personales</h2>
+  <p>
+    Para consultas, solicitudes o reclamos relacionados con el tratamiento de datos personales, los
+    titulares podrán comunicarse con LUCHA PARTNERS a través de:
+  </p>
+  <ul>
+    <li><strong>Responsable:</strong> LUCHA PARTNERS S.A.C.</li>
+    <li><strong>RUC:</strong> 20600593685</li>
+    <li><strong>Domicilio:</strong> Jr. Manuel Gonzales Prada No. 500, Surquillo, Lima, Perú.</li>
+    <li>
+      <strong>Correo electrónico:</strong>
+      <a href="mailto:protecciondedatos@lalucha.com.pe">protecciondedatos@lalucha.com.pe</a>
+    </li>
+  </ul>
+  <p>
+    Para obtener más información sobre nuestra Política, incluyendo consultas, quejas o disputas
+    relacionadas con la recopilación y uso de su información, póngase en contacto con nuestro
+    Oficial de Datos Personales:
+  </p>
+  <ul>
+    <li><strong>Nombres:</strong> Anaí Salazar Tarazona</li>
+    <li>
+      <strong>Correo electrónico:</strong>
+      <a href="mailto:anai.salazar@lalucha.com.pe">anai.salazar@lalucha.com.pe</a>
+    </li>
+  </ul>
 </VistaLegal>

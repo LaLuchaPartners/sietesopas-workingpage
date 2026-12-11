@@ -2,6 +2,9 @@
 
 :root {
   --color-overlay: rgba(0, 0, 0, 0.4);
+  /* ESCRITORIO: tamaño de TODOS los títulos de la landing a la vez (1 = tamaño base,
+     0.8 = 20% más chicos, 1.1 = 10% más grandes). Todos quedan con la misma letra. */
+  --titulos-escala: 0.8;
 }
 
 @layer base {

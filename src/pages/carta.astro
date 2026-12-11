@@ -1,29 +1,34 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Image, getImage } from 'astro:assets';
-// MÓVIL: el relleno de arriba y abajo es el mismo fondo verde de Tiendas
-import fondoVerde from '../assets/tiendas/imagenes/fondo.webp';
+import { Image } from 'astro:assets';
 // Flecha para volver a la página principal (la misma flecha dibujada de Tiendas)
-import flechaVolver from '../assets/tiendas/imagenes/flecha-izquierda.webp';
-const fondoVerdeMovil = await getImage({ src: fondoVerde, width: 1000, format: 'webp' });
 import fondo from '../assets/vistas/carta/imagenes/fondo.webp';
 import carta from '../assets/vistas/carta/imagenes/carta.webp';
+// MÓVIL: marco rojo vertical y la carta en tres páginas
+import fondoMovil from '../assets/vistas/carta/imagenes/fondo-movil.webp';
+import cartaMovil1 from '../assets/vistas/carta/imagenes/carta-movil-1.webp';
+import cartaMovil2 from '../assets/vistas/carta/imagenes/carta-movil-2.webp';
+import cartaMovil3 from '../assets/vistas/carta/imagenes/carta-movil-3.webp';
+const paginasMovil = [
+  { src: cartaMovil1, alt: 'Carta de Siete Sopas, página 1: Siete Sopas 24 horas y Sopa del Día' },
+  { src: cartaMovil2, alt: 'Carta de Siete Sopas, página 2: Los Clásicos y Criollos de siempre' },
+  { src: cartaMovil3, alt: 'Carta de Siete Sopas, página 3: Para picar y De la parrilla' },
+];
 ---
 
 <Layout title="Carta | Siete Sopas" description="La carta de Siete Sopas">
   <main
     id="vista-carta"
     class="min-h-svh flex items-center justify-center"
-    style={`--carta-fondo-movil: url("${fondoVerdeMovil.src}");`}
   >
     <!-- Volver a la página principal -->
-    <a href={import.meta.env.BASE_URL} class="carta-volver" aria-label="Volver a la página principal">
-      <Image src={flechaVolver} alt="" class="w-full h-auto" loading="eager" />
+    <a href={`${import.meta.env.BASE_URL}#carta`} class="carta-volver" aria-label="Volver a la sección Carta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
     </a>
 
-    <!-- Marco con la proporción del fondo, a todo el ancho de la pantalla -->
+    <!-- ESCRITORIO: marco con la proporción del fondo, a todo el ancho de la pantalla -->
     <div class="vista-carta-marco relative">
-      <!-- Fondo (borde rojo con la hoja de papel): primer fotograma del antiguo video -->
+      <!-- Fondo (borde rojo con la hoja de papel) -->
       <Image
         src={fondo}
         alt=""
@@ -43,6 +48,42 @@ import carta from '../assets/vistas/carta/imagenes/carta.webp';
         quality={95}
       />
     </div>
+
+    <!-- MÓVIL: marco rojo vertical con la carta en tres páginas y flechas a los lados -->
+    <div class="carta-movil relative" data-carta-movil>
+      <Image
+        src={fondoMovil}
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full"
+        widths={[800, 1200]}
+        sizes="100vw"
+        loading="eager"
+      />
+
+      <div class="carta-movil-hoja absolute">
+        {
+          paginasMovil.map((pagina, i) => (
+            <Image
+              src={pagina.src}
+              alt={pagina.alt}
+              class:list={['carta-movil-pagina absolute inset-0 w-full h-full', { visible: i === 0 }]}
+              widths={[600, 900, pagina.src.width]}
+              sizes="76vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              aria-hidden={i === 0 ? undefined : 'true'}
+            />
+          ))
+        }
+      </div>
+
+      <button type="button" class="carta-movil-flecha carta-movil-anterior absolute" data-direccion="-1" aria-label="Página anterior de la carta" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+      </button>
+      <button type="button" class="carta-movil-flecha carta-movil-siguiente absolute" data-direccion="1" aria-label="Página siguiente de la carta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
   </main>
 </Layout>
 
@@ -57,19 +98,25 @@ import carta from '../assets/vistas/carta/imagenes/carta.webp';
     --carta-mover-y: 0%;
     /* Color de relleno a los costados en pantallas más anchas que el fondo */
     --carta-fondo-color: #da1828;
+    /* MÓVIL: color alrededor del marco vertical (el rojo de su borde) */
+    --carta-fondo-color-movil: #fd261e;
 
     background: var(--carta-fondo-color);
   }
 
-  /* Flecha para volver: fija arriba a la izquierda, con la misma animación que los botones */
+  /* Botón para volver: fijo arriba a la izquierda, con el mismo estilo que las flechas
+     de las páginas (círculo crema, borde y flecha rojos) */
   #vista-carta {
     /* Tamaño y distancia a los bordes */
-    --volver-ancho: 18vw;          /* móvil */
-    --volver-ancho-md: 110px;      /* escritorio (≥ 768px) */
-    --volver-margen: 4vw;          /* móvil */
+    --volver-ancho: 9.5vw;         /* móvil */
+    --volver-ancho-md: 52px;       /* escritorio (≥ 768px) */
+    --volver-margen: 3.5vw;        /* móvil */
     --volver-margen-md: 28px;      /* escritorio (≥ 768px) */
     /* Cuánto crece al pasar el mouse */
     --volver-hover: 1.12;
+    /* Colores de todos los botones redondos de esta vista */
+    --boton-fondo: #fff8ec;
+    --boton-color: #d71a1a;
   }
 
   .carta-volver {
@@ -77,16 +124,34 @@ import carta from '../assets/vistas/carta/imagenes/carta.webp';
     top: var(--volver-margen);
     left: var(--volver-margen);
     z-index: 20;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: var(--volver-ancho);
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
-    transition: transform 0.3s ease, filter 0.3s ease;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--boton-fondo);
+    border: 2px solid var(--boton-color);
+    color: var(--boton-color);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .carta-volver svg {
+    width: 56%;
+    height: 56%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .carta-volver:hover,
   .carta-volver:focus-visible {
     transform: scale(var(--volver-hover));
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.35);
+    outline: none;
   }
 
   .carta-volver:active {
@@ -101,18 +166,119 @@ import carta from '../assets/vistas/carta/imagenes/carta.webp';
     }
   }
 
-  /* MÓVIL: arriba y abajo de la carta va el fondo verde de Tiendas en vez del rojo */
+  /* MÓVIL: alrededor del marco va el mismo rojo del borde, así no se nota dónde termina */
   @media (max-width: 767px) {
     #vista-carta {
-      background: var(--carta-fondo-movil) center / cover no-repeat, #2f4a2b;
+      background: var(--carta-fondo-color-movil);
     }
   }
 
-  /* El fondo es 2560×1900: el marco ocupa todo el ancho de la pantalla
+  /* El fondo es 2560×1904: el marco ocupa todo el ancho de la pantalla
      (si es más alto que la pantalla, se hace scroll) */
   .vista-carta-marco {
-    aspect-ratio: 2560 / 1900;
+    aspect-ratio: 2560 / 1904;
     width: 100%;
+  }
+
+  /* ===== MÓVIL: carta en tres páginas ===== */
+  .carta-movil {
+    display: none;
+    /* Hoja de papel del fondo móvil (1200×2595), en % del marco */
+    --hoja-izquierda: 12%;
+    --hoja-ancho: 75.75%;
+    --hoja-arriba: 5.66%;
+    --hoja-alto: 88.29%;
+    /* Botones de flecha: tamaño, distancia al borde, altura (50% = al medio) y colores */
+    --flecha-ancho: 9.5%;
+    --flecha-borde: 1%;
+    --flecha-altura: 50%;
+    --flecha-fondo: var(--boton-fondo);
+    --flecha-color: var(--boton-color);
+    /* Cuánto crecen al tocarlas / pasar el mouse */
+    --flecha-hover: 1.15;
+  }
+
+  .carta-movil-hoja {
+    left: var(--hoja-izquierda);
+    top: var(--hoja-arriba);
+    width: var(--hoja-ancho);
+    height: var(--hoja-alto);
+  }
+
+  /* Cada página se ajusta a la hoja sin deformarse; cambian con un desvanecido */
+  .carta-movil-pagina {
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  .carta-movil-pagina.visible {
+    opacity: 1;
+  }
+
+  /* Círculo crema con borde rojo y flecha roja gruesa: se distingue sobre el borde y la hoja */
+  .carta-movil-flecha {
+    top: var(--flecha-altura);
+    width: var(--flecha-ancho);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--flecha-fondo);
+    border: 2px solid var(--flecha-color);
+    color: var(--flecha-color);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    transform: translateY(-50%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 5;
+  }
+
+  .carta-movil-flecha svg {
+    width: 58%;
+    height: 58%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .carta-movil-flecha[hidden] {
+    display: none;
+  }
+
+  .carta-movil-anterior {
+    left: var(--flecha-borde);
+  }
+
+  .carta-movil-siguiente {
+    right: var(--flecha-borde);
+  }
+
+  .carta-movil-flecha:hover,
+  .carta-movil-flecha:focus-visible {
+    transform: translateY(-50%) scale(var(--flecha-hover));
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.35);
+    outline: none;
+  }
+
+  .carta-movil-flecha:active {
+    transform: translateY(-50%) scale(0.92);
+  }
+
+  @media (max-width: 767px) {
+    /* En móvil se ve el marco vertical (entero en la pantalla) en vez del horizontal */
+    .vista-carta-marco {
+      display: none;
+    }
+
+    .carta-movil {
+      display: block;
+      width: min(100vw, calc(100svh * 1200 / 2595));
+      aspect-ratio: 1200 / 2595;
+    }
   }
 
   .vista-carta-imagen {
@@ -122,3 +288,33 @@ import carta from '../assets/vistas/carta/imagenes/carta.webp';
     transform: translate(-50%, -50%);
   }
 </style>
+
+<script>
+  // MÓVIL: las flechas pasan entre las tres páginas de la carta. En la primera página se
+  // oculta la flecha izquierda y en la última la derecha.
+  const raiz = document.querySelector<HTMLElement>('[data-carta-movil]');
+  if (raiz) {
+    const paginas = [...raiz.querySelectorAll<HTMLElement>('.carta-movil-pagina')];
+    const anterior = raiz.querySelector<HTMLButtonElement>('.carta-movil-anterior')!;
+    const siguiente = raiz.querySelector<HTMLButtonElement>('.carta-movil-siguiente')!;
+    let actual = 0;
+
+    const mostrar = (n: number) => {
+      actual = Math.max(0, Math.min(paginas.length - 1, n));
+      paginas.forEach((p, i) => {
+        p.classList.toggle('visible', i === actual);
+        if (i === actual) p.removeAttribute('aria-hidden');
+        else p.setAttribute('aria-hidden', 'true');
+      });
+      anterior.hidden = actual === 0;
+      siguiente.hidden = actual === paginas.length - 1;
+    };
+
+    // Carga de antemano las otras páginas para que el cambio sea inmediato
+    paginas.forEach((p) => p.setAttribute('loading', 'eager'));
+
+    [anterior, siguiente].forEach((boton) =>
+      boton.addEventListener('click', () => mostrar(actual + Number(boton.dataset.direccion)))
+    );
+  }
+</script>
