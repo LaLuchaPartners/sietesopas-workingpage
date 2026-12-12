@@ -51,4 +51,40 @@ const cursorCuchara = `url("${cuchara}") ${cursorX} ${cursorY}`;
 	label {
 		cursor: var(--cursorCuchara), pointer;
 	}
+
+	/* Los videos son fondos: nunca se muestran los controles ni el botón grande de play
+	   que pone el iPhone cuando está en ahorro de batería (en su lugar se ve el cuadro quieto) */
+	video::-webkit-media-controls,
+	video::-webkit-media-controls-start-playback-button,
+	video::-webkit-media-controls-overlay-play-button,
+	video::-webkit-media-controls-panel {
+		display: none !important;
+		-webkit-appearance: none;
+		opacity: 0 !important;
+	}
 </style>
+
+<script>
+	// Ahorro de batería (sobre todo en iPhone): el sistema no deja que los videos arranquen
+	// solos hasta que la persona toque la pantalla. La página no puede saltarse esa regla,
+	// pero con el primer toque (por ejemplo, al deslizar para bajar) se ponen a andar todos
+	// los videos que estén a la vista y deberían estar reproduciéndose.
+	const enPantalla = (video: HTMLVideoElement) => {
+		const r = video.getBoundingClientRect();
+		return r.bottom > 0 && r.top < innerHeight && r.width > 0 && r.height > 0;
+	};
+
+	const reanudar = () => {
+		document.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
+			const debeAndar = video.autoplay || video.classList.contains("fondo-movil-tramo");
+			if (debeAndar && video.paused && (video.currentSrc || video.src) && enPantalla(video)) {
+				video.play().catch(() => {});
+			}
+		});
+	};
+
+	// Se queda escuchando: a medida que se baja, cada toque arranca los videos nuevos que aparecen
+	for (const evento of ["touchstart", "touchend", "click"]) {
+		document.addEventListener(evento, reanudar, { passive: true, capture: true });
+	}
+</script>

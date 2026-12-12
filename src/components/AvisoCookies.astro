@@ -1,6 +1,7 @@
 ---
 // Aviso de cookies: barra inferior que aparece la primera vez que alguien entra a la web.
-// Guarda la decisión (aceptar / rechazar) en el navegador y no vuelve a aparecer.
+// Guarda la decisión (aceptar / rechazar) solo durante la visita: mientras la pestaña siga
+// abierta no vuelve a aparecer (aunque se cambie de página), y en cada visita nueva se pregunta otra vez.
 // "Más información" lleva a la sección de cookies de la Política de Privacidad.
 //
 // Para usar la decisión más adelante (por ejemplo, cargar Google Analytics solo si aceptó):
@@ -164,7 +165,7 @@ const base = import.meta.env.BASE_URL;
 
   const leer = (): string | null => {
     try {
-      return localStorage.getItem(CLAVE);
+      return sessionStorage.getItem(CLAVE);
     } catch {
       return null;
     }
@@ -181,7 +182,7 @@ const base = import.meta.env.BASE_URL;
       boton.addEventListener("click", () => {
         const decision = boton.dataset.decision!;
         try {
-          localStorage.setItem(CLAVE, decision);
+          sessionStorage.setItem(CLAVE, decision);
         } catch {
           // Navegador sin almacenamiento (modo privado estricto): solo se cierra el aviso
         }

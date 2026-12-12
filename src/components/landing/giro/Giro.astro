@@ -4,6 +4,7 @@
 import { Image } from "astro:assets";
 import fondo from "../../../assets/giro/imagenes/fondo.mp4?url";
 import fondoMovil from "../../../assets/giro/imagenes/fondo-movil.mp4?url";
+import posterMovil from "../../../assets/giro/imagenes/poster-movil.webp";
 import logo from "../../../assets/giro/logos/siete-sopas-logo.svg";
 import delivery from "../../../assets/giro/logos/delivery.webp";
 
@@ -12,6 +13,17 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
 ---
 
 <section id="giro" class="relative w-full overflow-hidden">
+  <!-- Móvil: primer cuadro del video como imagen, para que se vea algo al instante
+       mientras el video carga (y si el celular no deja reproducirlo solo) -->
+  <Image
+    src={posterMovil}
+    alt=""
+    aria-hidden="true"
+    class="giro-poster absolute inset-0 w-full h-full object-cover"
+    loading="eager"
+    fetchpriority="high"
+  />
+
   <!-- Video de fondo -->
   <video
     class="giro-video absolute left-0 w-full object-cover"
@@ -22,7 +34,8 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
     preload="auto"
     aria-hidden="true"
   >
-    <!-- Móvil: versión 1280px más liviana; escritorio: original sin recomprimir -->
+    <!-- Móvil: solo la parte que se ve en el celular (recortada del original, 24 cuadros/s);
+         escritorio: video completo -->
     <source src={fondoMovil} type="video/mp4" media="(max-width: 767px)" />
     <source src={fondo} type="video/mp4" />
   </video>
@@ -60,13 +73,9 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
        Escritorio: 75vw = video completo, sin recortes (el video es 4:3) */
     --giro-altura: 223vw;             /* móvil */
     --giro-altura-md: 75vw;           /* escritorio (≥ 768px) */
-    /* MÓVIL: el video se agranda y se corre para que se vea el sol y el señor
-       con la olla, igual que el prototipo.
-       ancho: tamaño del video (100vw = ancho de la pantalla; el alto sale solo, 4:3)
-       izquierda / arriba: cuánto se corre (negativo = hacia la izquierda / arriba) */
-    --giro-video-ancho: 358vw;
-    --giro-video-izquierda: -136.8vw; /* con esto el sol queda justo al centro */
-    --giro-video-arriba: -7.3vw;
+    /* MÓVIL: el video ya viene recortado a lo que se ve en el celular (el sol al centro
+       y el señor con la olla), así que solo llena la sección. Para cambiar el encuadre
+       hay que volver a recortar el video. */
     /* Dónde está el centro del sol dentro del video (0 = borde izquierdo, 1 = derecho).
        Se usa en escritorio para centrar el sol en la pantalla. */
     --giro-sol-x: 0.522;
@@ -122,14 +131,11 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
     transform: scale(0.97);
   }
 
-  /* Móvil: video agrandado y corrido (la sección oculta lo que sobra) */
+  /* Móvil: el video recortado llena la sección */
   .giro-video {
-    top: var(--giro-video-arriba);
-    left: var(--giro-video-izquierda);
-    width: var(--giro-video-ancho);
+    top: 0;
+    height: 100%;
     max-width: none;
-    height: auto;
-    aspect-ratio: 4 / 3;
   }
 
   @media (min-width: 768px) {
@@ -145,8 +151,11 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
       left: calc(50% - var(--giro-video-ancho-md) * var(--giro-sol-x));
       width: var(--giro-video-ancho-md);
       height: calc(100% + 2 * var(--giro-subir));
-      aspect-ratio: auto;
       object-position: center var(--giro-foco);
+    }
+
+    .giro-poster {
+      display: none;
     }
 
     .giro-pedidos {

@@ -29,14 +29,18 @@ import titulo from "../../../assets/sabor/imagenes/titulo.webp";
     </div>
   </div>
 
-  <!-- Tablón: centrado sobre la unión entre Servicio y Tiendas -->
+  <!-- Tablón: centrado sobre la unión entre Servicio y Tiendas.
+       Se descarga desde el inicio (con prioridad baja) para que ya esté listo al llegar;
+       si se esperara a estar cerca, en el celular competía con los videos y tardaba. -->
   <Image
     src={tablon}
     alt=""
     aria-hidden="true"
     class="sabor-tablon absolute h-auto pointer-events-none"
-    widths={[800, 1600, 2400, 3307]}
+    widths={[800, 1200, 1600, 2400, 3307]}
     sizes="100vw"
+    loading="eager"
+    fetchpriority="low"
   />
 </section>
 
