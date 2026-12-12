@@ -32,6 +32,7 @@ import titulo from "../../../assets/sabor/imagenes/titulo.webp";
   <!-- Tablón: centrado sobre la unión entre Servicio y Tiendas.
        Se descarga desde el inicio (con prioridad baja) para que ya esté listo al llegar;
        si se esperara a estar cerca, en el celular competía con los videos y tardaba. -->
+  <div class="sabor-tablon-marco absolute inset-x-0 pointer-events-none">
   <Image
     src={tablon}
     alt=""
@@ -42,6 +43,7 @@ import titulo from "../../../assets/sabor/imagenes/titulo.webp";
     loading="eager"
     fetchpriority="low"
   />
+  </div>
 </section>
 
 <style>
@@ -84,8 +86,16 @@ import titulo from "../../../assets/sabor/imagenes/titulo.webp";
        z-index para que quede encima de Servicio y de Tiendas. */
     height: 0;
     z-index: 20;
-    /* Recorta solo a los costados (evita scroll horizontal si el tablón es más ancho) */
-    overflow-x: clip;
+  }
+
+  /* Marco del tablón: recorta a los costados lo que sobre si el tablón es más ancho que
+     la pantalla (evita scroll horizontal). Tiene alto propio (100vw, centrado en la unión)
+     porque recortar la sección, que mide 0 de alto, hacía desaparecer el tablón y el
+     texto en iPhone. */
+  .sabor-tablon-marco {
+    top: calc(var(--sabor-tablon-mover-y) - 50vw);
+    height: 100vw;
+    overflow: hidden;
   }
 
   .sabor-contenido {
@@ -108,7 +118,7 @@ import titulo from "../../../assets/sabor/imagenes/titulo.webp";
   }
 
   .sabor-tablon {
-    top: var(--sabor-tablon-mover-y);
+    top: 50%;
     left: 50%;
     width: var(--sabor-tablon-ancho);
     max-width: none;

@@ -65,6 +65,23 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
   </header>
 </section>
 
+<script>
+  // Respaldo para iPhone: si el video no arranca solo con "autoplay", se le pide
+  // que se reproduzca apenas tenga datos y cada vez que vuelve a la pantalla.
+  const video = document.querySelector<HTMLVideoElement>(".giro-video");
+  if (video) {
+    const reproducir = () => {
+      if (video.paused) video.play().catch(() => {});
+    };
+    video.addEventListener("loadeddata", reproducir);
+    video.addEventListener("canplay", reproducir);
+    new IntersectionObserver(([entrada]) => {
+      if (entrada.isIntersecting) reproducir();
+    }).observe(video);
+    reproducir();
+  }
+</script>
+
 <style>
   /* ===== Ajustes del fondo ===== */
   #giro {
