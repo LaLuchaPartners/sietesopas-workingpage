@@ -18,6 +18,8 @@ import tiktok from "../../../assets/tiendas/imagenes/tiktok.webp";
 import instagram from "../../../assets/tiendas/imagenes/instagram.webp";
 import facebook from "../../../assets/tiendas/imagenes/facebook.webp";
 import logo from "../../../assets/tiendas/imagenes/logo.webp";
+// Firma del desarrollador (esquina inferior izquierda del footer)
+import firma from "../../../assets/firma/firma-fm.webp";
 // MÓVIL: cada sede por separado (tienda + nombre), sacadas de las imágenes tiendas-1…4
 const sedesMovil = import.meta.glob<{ default: ImageMetadata }>(
   "../../../assets/tiendas/movil/*.webp",
@@ -250,6 +252,9 @@ const sedes = ordenMovil.map(([slug, nombre]) => {
 
     <p class="footer-derechos">Todos los derechos reservados por Lucha Partners</p>
   </footer>
+
+  <!-- Firma del desarrollador: chiquita, en la esquina inferior izquierda -->
+  <Image src={firma} alt="Desarrollado por FM" class="footer-firma absolute h-auto" widths={[80, 160]} sizes="40px" />
 </section>
 
 <style>
@@ -328,6 +333,10 @@ const sedes = ordenMovil.map(([slug, nombre]) => {
     --footer-titulo-enlaces: 1.8vw;   /* entre título y enlaces */
     --footer-enlaces-botones: 1.4vw;  /* entre enlaces y botones */
     --footer-derechos-arriba: 7vw;    /* entre botones y "Todos los derechos…" */
+    /* Firma del desarrollador (esquina inferior izquierda) */
+    --footer-firma-ancho: max(12px, 0.8vw);
+    --footer-firma-margen: max(10px, 1vw);
+    --footer-firma-opacidad: 0.7;
     /* Footer: cuánto crecen los botones al pasar el mouse */
     --footer-boton-hover: 1.08;
 
@@ -566,6 +575,17 @@ const sedes = ordenMovil.map(([slug, nombre]) => {
 
   .footer-red-instagram {
     width: var(--footer-instagram-ancho);
+  }
+
+  /* Firma del desarrollador: tamaño, distancia a las esquinas y transparencia */
+  .footer-firma {
+    left: var(--footer-firma-margen);
+    bottom: var(--footer-firma-margen);
+    width: var(--footer-firma-ancho);
+    max-width: none;
+    opacity: var(--footer-firma-opacidad);
+    z-index: 10;
+    pointer-events: none;
   }
 
   .footer-derechos {
