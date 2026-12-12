@@ -34,10 +34,12 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
     preload="auto"
     aria-hidden="true"
   >
-    <!-- Móvil: solo la parte que se ve en el celular (recortada del original, 24 cuadros/s);
-         escritorio: video completo -->
+    <!-- Móvil: solo la parte que se ve en el celular (recortada del original);
+         escritorio: video completo. Cada uno solo para su tamaño de pantalla: si el
+         celular no pudiera reproducir el suyo, se queda la imagen fija de abajo en vez
+         de descargar el de escritorio (pesado y con otro encuadre). -->
     <source src={fondoMovil} type="video/mp4" media="(max-width: 767px)" />
-    <source src={fondo} type="video/mp4" />
+    <source src={fondo} type="video/mp4" media="(min-width: 768px)" />
   </video>
 
   <!-- Logo (izquierda, solo imagen) y botón de PedidosYa (derecha) -->
