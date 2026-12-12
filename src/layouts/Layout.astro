@@ -52,15 +52,12 @@ const cursorCuchara = `url("${cuchara}") ${cursorX} ${cursorY}`;
 		cursor: var(--cursorCuchara), pointer;
 	}
 
-	/* Los videos son fondos: nunca se muestran los controles ni el botón grande de play
-	   que pone el iPhone cuando está en ahorro de batería (en su lugar se ve el cuadro quieto) */
-	video::-webkit-media-controls,
-	video::-webkit-media-controls-start-playback-button,
-	video::-webkit-media-controls-overlay-play-button,
-	video::-webkit-media-controls-panel {
+	/* Los videos son fondos: se intenta ocultar el botón grande de play que pone el iPhone
+	   cuando no deja reproducir solo (en iOS nuevos no siempre se puede; por eso Giro
+	   además tapa su video con una imagen fija hasta que arranca) */
+	video::-webkit-media-controls-start-playback-button {
 		display: none !important;
 		-webkit-appearance: none;
-		opacity: 0 !important;
 	}
 </style>
 

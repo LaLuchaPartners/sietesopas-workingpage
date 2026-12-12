@@ -13,34 +13,35 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
 ---
 
 <section id="giro" class="relative w-full overflow-hidden">
-  <!-- Móvil: primer cuadro del video como imagen, para que se vea algo al instante
-       mientras el video carga (y si el celular no deja reproducirlo solo) -->
-  <Image
-    src={posterMovil}
-    alt=""
-    aria-hidden="true"
-    class="giro-poster absolute inset-0 w-full h-full object-cover"
-    loading="eager"
-    fetchpriority="high"
-  />
-
-  <!-- Video de fondo -->
+  <!-- Video de fondo. El archivo lo elige el script de abajo según la pantalla:
+       móvil = solo la parte que se ve en el celular (recortada del original);
+       escritorio = video completo. Así el celular nunca descarga el de escritorio. -->
   <video
     class="giro-video absolute left-0 w-full object-cover"
+    data-src-movil={fondoMovil}
+    data-src-escritorio={fondo}
     autoplay
     muted
     loop
     playsinline
+    webkit-playsinline
+    disablepictureinpicture
+    disableremoteplayback
     preload="auto"
     aria-hidden="true"
-  >
-    <!-- Móvil: solo la parte que se ve en el celular (recortada del original);
-         escritorio: video completo. Cada uno solo para su tamaño de pantalla: si el
-         celular no pudiera reproducir el suyo, se queda la imagen fija de abajo en vez
-         de descargar el de escritorio (pesado y con otro encuadre). -->
-    <source src={fondoMovil} type="video/mp4" media="(max-width: 767px)" />
-    <source src={fondo} type="video/mp4" media="(min-width: 768px)" />
-  </video>
+  ></video>
+
+  <!-- Móvil: primer cuadro del video como imagen, ENCIMA del video. Se ve al instante
+       y se desvanece recién cuando el video está andando; si el iPhone no lo deja
+       arrancar (ahorro de batería), tapa el botón de play. -->
+  <Image
+    src={posterMovil}
+    alt=""
+    aria-hidden="true"
+    class="giro-poster absolute inset-0 w-full h-full object-cover pointer-events-none"
+    loading="eager"
+    fetchpriority="high"
+  />
 
   <!-- Logo (izquierda, solo imagen) y botón de PedidosYa (derecha) -->
   <header class="giro-header relative z-10 flex items-start justify-between">
@@ -68,17 +69,23 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
 </section>
 
 <script>
-  // Respaldo para iPhone: si el video no arranca solo con "autoplay", se le pide
-  // que se reproduzca apenas tenga datos y cada vez que vuelve a la pantalla.
-  const video = document.querySelector<HTMLVideoElement>(".giro-video");
-  if (video) {
+  // Igual que los videos del fondo móvil (que funcionan en iPhone): se le pone el archivo
+  // por código y se le pide reproducirse apenas tiene datos y cada vez que vuelve a la pantalla.
+  const giro = document.getElementById("giro");
+  const video = giro?.querySelector<HTMLVideoElement>(".giro-video");
+  if (giro && video) {
+    const movil = window.matchMedia("(max-width: 767px)").matches;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.src = (movil ? video.dataset.srcMovil : video.dataset.srcEscritorio)!;
+
     const reproducir = () => {
       if (video.paused) video.play().catch(() => {});
     };
-    // Se muestra recién cuando de verdad está andando: si el iPhone lo bloquea (ahorro de
-    // batería), queda la imagen fija de abajo y nunca se ve el botón de play.
-    video.addEventListener("playing", () => video.classList.add("reproduciendo"));
-    video.addEventListener("loadeddata", reproducir);
+    // Cuando de verdad está andando, se desvanece la imagen fija de encima
+    video.addEventListener("playing", () => giro.classList.add("giro-reproduciendo"));
+    video.addEventListener("loadedmetadata", reproducir);
     video.addEventListener("canplay", reproducir);
     new IntersectionObserver(([entrada]) => {
       if (entrada.isIntersecting) reproducir();
@@ -153,18 +160,20 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
     transform: scale(0.97);
   }
 
-  /* Móvil: el video recortado llena la sección. Está invisible hasta que empieza a
-     reproducirse (debajo se ve la imagen fija con el mismo primer cuadro). */
+  /* Móvil: el video recortado llena la sección */
   .giro-video {
     top: 0;
     height: 100%;
     max-width: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
   }
 
-  .giro-video.reproduciendo {
-    opacity: 1;
+  /* Imagen fija encima del video: se desvanece cuando el video ya está andando */
+  .giro-poster {
+    transition: opacity 0.4s ease;
+  }
+
+  .giro-reproduciendo .giro-poster {
+    opacity: 0;
   }
 
   @media (min-width: 768px) {
@@ -180,7 +189,6 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
       left: calc(50% - var(--giro-video-ancho-md) * var(--giro-sol-x));
       width: var(--giro-video-ancho-md);
       height: calc(100% + 2 * var(--giro-subir));
-      opacity: 1;
       object-position: center var(--giro-foco);
     }
 
