@@ -1,0 +1,202 @@
+---
+// Aviso de cookies: barra inferior que aparece la primera vez que alguien entra a la web.
+// Guarda la decisión (aceptar / rechazar) en el navegador y no vuelve a aparecer.
+// "Más información" lleva a la sección de cookies de la Política de Privacidad.
+//
+// Para usar la decisión más adelante (por ejemplo, cargar Google Analytics solo si aceptó):
+//   window.sieteSopasCookies()  →  "aceptadas" | "rechazadas" | null (todavía no decide)
+//   o escuchar el evento:  window.addEventListener("cookies-decision", (e) => e.detail)
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden data-aviso-cookies>
+  <p class="aviso-cookies-texto">
+    Usamos cookies para que la web funcione correctamente, conocer cómo la usas y mostrarte
+    contenido de tu interés. Puedes aceptarlas o rechazarlas.
+    <a href={`${base}politica#cookies`}>Más información</a>
+  </p>
+  <div class="aviso-cookies-botones">
+    <button type="button" class="aviso-cookies-boton aviso-cookies-rechazar" data-decision="rechazadas">
+      Rechazar
+    </button>
+    <button type="button" class="aviso-cookies-boton aviso-cookies-aceptar" data-decision="aceptadas">
+      Aceptar
+    </button>
+  </div>
+</div>
+
+<style>
+  /* ===== Aviso de cookies ===== */
+  .aviso-cookies {
+    /* Colores (los mismos del footer y las vistas legales) */
+    --aviso-fondo: rgba(28, 46, 26, 0.96);
+    --aviso-texto: #f3ead8;
+    --aviso-acento: #f2c14e;
+    /* Ancho máximo en escritorio */
+    --aviso-ancho: 980px;
+
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 18px 28px;
+    width: calc(100% - 24px);
+    max-width: var(--aviso-ancho);
+    padding: 16px 22px;
+    border: 1px solid rgba(242, 193, 78, 0.45);
+    border-radius: 14px;
+    background: var(--aviso-fondo);
+    color: var(--aviso-texto);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transform: translate(-50%, 0);
+    animation: aviso-entrar 0.45s ease-out;
+  }
+
+  .aviso-cookies[hidden] {
+    display: none;
+  }
+
+  .aviso-cookies.saliendo {
+    animation: aviso-salir 0.35s ease-in forwards;
+  }
+
+  @keyframes aviso-entrar {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 20px);
+    }
+  }
+
+  @keyframes aviso-salir {
+    to {
+      opacity: 0;
+      transform: translate(-50%, 20px);
+    }
+  }
+
+  .aviso-cookies-texto {
+    flex: 1;
+    margin: 0;
+  }
+
+  .aviso-cookies-texto a {
+    color: var(--aviso-acento);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .aviso-cookies-botones {
+    display: flex;
+    flex: none;
+    gap: 10px;
+  }
+
+  .aviso-cookies-boton {
+    padding: 9px 20px;
+    border-radius: 999px;
+    font: inherit;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .aviso-cookies-rechazar {
+    background: transparent;
+    border: 1px solid var(--aviso-texto);
+    color: var(--aviso-texto);
+  }
+
+  .aviso-cookies-aceptar {
+    background: var(--aviso-acento);
+    border: 1px solid var(--aviso-acento);
+    color: #2a2a1a;
+  }
+
+  .aviso-cookies-boton:hover,
+  .aviso-cookies-boton:focus-visible {
+    transform: scale(1.05);
+    outline: none;
+  }
+
+  .aviso-cookies-rechazar:hover,
+  .aviso-cookies-rechazar:focus-visible {
+    background: rgba(243, 234, 216, 0.12);
+  }
+
+  .aviso-cookies-boton:active {
+    transform: scale(0.97);
+  }
+
+  /* Móvil: el texto arriba y los botones abajo, a todo el ancho */
+  @media (max-width: 767px) {
+    .aviso-cookies {
+      flex-direction: column;
+      align-items: stretch;
+      bottom: 10px;
+      width: calc(100% - 20px);
+      padding: 16px;
+      font-size: 0.9rem;
+    }
+
+    .aviso-cookies-botones {
+      gap: 10px;
+    }
+
+    .aviso-cookies-boton {
+      flex: 1;
+      padding: 11px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aviso-cookies,
+    .aviso-cookies.saliendo {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const CLAVE = "sietesopas-cookies";
+
+  const leer = (): string | null => {
+    try {
+      return localStorage.getItem(CLAVE);
+    } catch {
+      return null;
+    }
+  };
+
+  // Para que otros scripts consulten la decisión
+  (window as unknown as { sieteSopasCookies: () => string | null }).sieteSopasCookies = leer;
+
+  const aviso = document.querySelector<HTMLElement>("[data-aviso-cookies]");
+  if (aviso && !leer()) {
+    aviso.hidden = false;
+
+    aviso.querySelectorAll<HTMLButtonElement>("[data-decision]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const decision = boton.dataset.decision!;
+        try {
+          localStorage.setItem(CLAVE, decision);
+        } catch {
+          // Navegador sin almacenamiento (modo privado estricto): solo se cierra el aviso
+        }
+        window.dispatchEvent(new CustomEvent("cookies-decision", { detail: decision }));
+
+        const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducido) {
+          aviso.hidden = true;
+        } else {
+          aviso.classList.add("saliendo");
+          aviso.addEventListener("animationend", () => (aviso.hidden = true), { once: true });
+          // Respaldo por si el navegador no avisa el fin de la animación
+          window.setTimeout(() => (aviso.hidden = true), 400);
+        }
+      });
+    });
+  }
+</script>

@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+// Aviso de cookies (barra inferior, aparece hasta que la persona acepta o rechaza)
+import AvisoCookies from '../components/AvisoCookies.astro';
 // Cursor de toda la web: la cuchara (PNG, para que funcione en todos los navegadores)
 import cuchara from '../assets/cursor/cuchara.png?url';
 
@@ -32,6 +34,7 @@ const cursorCuchara = `url("${cuchara}") ${cursorX} ${cursorY}`;
 	</head>
 	<body>
 		<slot />
+		<AvisoCookies />
 	</body>
 </html>
 
