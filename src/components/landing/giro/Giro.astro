@@ -75,6 +75,9 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
     const reproducir = () => {
       if (video.paused) video.play().catch(() => {});
     };
+    // Se muestra recién cuando de verdad está andando: si el iPhone lo bloquea (ahorro de
+    // batería), queda la imagen fija de abajo y nunca se ve el botón de play.
+    video.addEventListener("playing", () => video.classList.add("reproduciendo"));
     video.addEventListener("loadeddata", reproducir);
     video.addEventListener("canplay", reproducir);
     new IntersectionObserver(([entrada]) => {
@@ -150,11 +153,18 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
     transform: scale(0.97);
   }
 
-  /* Móvil: el video recortado llena la sección */
+  /* Móvil: el video recortado llena la sección. Está invisible hasta que empieza a
+     reproducirse (debajo se ve la imagen fija con el mismo primer cuadro). */
   .giro-video {
     top: 0;
     height: 100%;
     max-width: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .giro-video.reproduciendo {
+    opacity: 1;
   }
 
   @media (min-width: 768px) {
@@ -170,6 +180,7 @@ const pedidosYa = "https://www.pedidosya.com.pe/cadenas/siete-sopas";
       left: calc(50% - var(--giro-video-ancho-md) * var(--giro-sol-x));
       width: var(--giro-video-ancho-md);
       height: calc(100% + 2 * var(--giro-subir));
+      opacity: 1;
       object-position: center var(--giro-foco);
     }
 
