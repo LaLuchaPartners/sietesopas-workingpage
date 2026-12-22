@@ -38,8 +38,11 @@ const cursorCuchara = `url("${cuchara}") ${cursorX} ${cursorY}`;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}logo.svg`} />
-		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} sizes="any" />
+		<!-- Ícono de la pestaña, de Google y del iPhone: el logo en colores del footer -->
+		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} sizes="16x16 32x32 48x48" />
+		<link rel="icon" type="image/png" sizes="48x48" href={`${import.meta.env.BASE_URL}icono-48.png`} />
+		<link rel="icon" type="image/png" sizes="96x96" href={`${import.meta.env.BASE_URL}icono-96.png`} />
+		<link rel="apple-touch-icon" sizes="180x180" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
