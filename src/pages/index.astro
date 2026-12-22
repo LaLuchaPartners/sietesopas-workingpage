@@ -9,9 +9,43 @@ import Carta from '../components/landing/carta/Carta.astro';
 import Servicio from '../components/landing/servicio/Servicio.astro';
 import Sabor from '../components/landing/sabor/Sabor.astro';
 import Tiendas from '../components/landing/tiendas/Tiendas.astro';
+
+// Datos del restaurante para Google (schema.org): tipo de negocio, horario, carta,
+// redes y delivery. Si cambia algo (horario, redes, enlace de delivery), actualizarlo aquí.
+const sitio = Astro.site!;
+const base = import.meta.env.BASE_URL;
+const restaurante = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: 'Siete Sopas',
+  description:
+    'Sopas y caldos peruanos con el sabor de casa, las 24 horas: caldo de gallina, sopa criolla y la sopa del día.',
+  url: new URL(base, sitio).href,
+  image: new URL(`${base}og-imagen.jpg`, sitio).href,
+  logo: new URL(`${base}logo.svg`, sitio).href,
+  servesCuisine: ['Peruana', 'Sopas', 'Caldos'],
+  hasMenu: new URL(`${base}carta/`, sitio).href,
+  areaServed: ['Lima', 'Trujillo'],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+  sameAs: [
+    'https://www.tiktok.com/@sietesopas',
+    'https://www.instagram.com/sietesopas/',
+    'https://www.facebook.com/SieteSopas/',
+  ],
+  potentialAction: {
+    '@type': 'OrderAction',
+    target: 'https://www.pedidosya.com.pe/cadenas/siete-sopas',
+  },
+};
 ---
 
-<Layout title="Siete Sopas">
+<Layout>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(restaurante)} />
   <main>
     <Giro />
     <!-- De Esencia a Sabor: en móvil todas comparten un solo fondo largo (FondoMovil) -->

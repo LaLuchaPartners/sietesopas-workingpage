@@ -8,12 +8,23 @@ import cuchara from '../assets/cursor/cuchara.png?url';
 interface Props {
 	title?: string;
 	description?: string;
+	/** true = Google no la muestra en sus resultados (para páginas repetidas) */
+	noindex?: boolean;
 }
 
+// Textos por defecto para Google y para la vista previa al compartir el link.
+// Cada página puede poner los suyos (title / description).
 const {
-	title = 'Siete Sopas',
-	description = 'Siete Sopas',
+	title = 'Siete Sopas | Sopas y caldos peruanos las 24 horas',
+	description = 'Caldo de gallina, sopa criolla y la sopa del día con el sabor de casa, las 24 horas. Sedes en Lima y Trujillo. Pide delivery por PedidosYa.',
+	noindex = false,
 } = Astro.props;
+
+// Dirección oficial de la página (siempre terminada en "/", como la sirve GitHub Pages)
+// e imagen para compartir (public/og-imagen.jpg, 1200×630)
+const ruta = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const urlCanonica = new URL(ruta, Astro.site).href;
+const imagenCompartir = new URL(`${import.meta.env.BASE_URL}og-imagen.jpg`, Astro.site).href;
 
 // Punto exacto que "hace clic" dentro de la imagen de la cuchara (49×60 px), medido
 // desde la esquina superior izquierda: la punta del cucharón, arriba a la derecha.
@@ -23,14 +34,38 @@ const cursorCuchara = `url("${cuchara}") ${cursorX} ${cursorY}`;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-PE">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}logo.svg`} />
+		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} sizes="any" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={urlCanonica} />
+		{noindex && <meta name="robots" content="noindex, follow" />}
+		<link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap.xml`} />
+		<meta name="theme-color" content="#e3261d" />
+
+		<!-- Vista previa al compartir el link (WhatsApp, Facebook, Instagram, X…) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Siete Sopas" />
+		<meta property="og:locale" content="es_PE" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={urlCanonica} />
+		<meta property="og:image" content={imagenCompartir} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Ilustración de Siete Sopas: un sol sonriente sobre los cerros y una olla de sopa" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imagenCompartir} />
+
+		<!-- Datos extra que cada página quiera darle a Google (por ejemplo, los del restaurante en el inicio) -->
+		<slot name="head" />
 	</head>
 	<body>
 		<slot />
